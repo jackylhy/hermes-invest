@@ -1,0 +1,138 @@
+{
+  "test_date": "20260524_201350",
+  "config": {
+    "initial_capital": 100000.0,
+    "tickers": [
+      "0700.HK",
+      "3690.HK",
+      "0388.HK",
+      "0005.HK"
+    ],
+    "period": "2025-01-02 to 2025-12-31",
+    "dte": 30,
+    "costs": {
+      "commission": "0.15%",
+      "stamp_duty": "0.1%",
+      "per_side": "0.25%"
+    }
+  },
+  "scenarios": {
+    "A_Baseline_5pct_Options": {
+      "name": "Baseline (5% Options / 35% Stocks)",
+      "config": {
+        "purestock_pct": 0.35,
+        "bps_pct": 0.05,
+        "force_options": false,
+        "max_option_risk_pct": 0.2,
+        "min_cash_pct": 0.1
+      },
+      "results": {
+        "final_nav": 112204.25227401669,
+        "total_return_pct": 12.20425227401669,
+        "total_pnl": 12204.25227401669,
+        "sharpe": 0.57,
+        "max_drawdown": 50.52,
+        "win_rate": 100.0,
+        "num_trades": 17,
+        "bps_trades": 13,
+        "stock_trades": 4,
+        "total_option_premium": 3369.958173299239,
+        "total_option_pnl": 3369.958173299239,
+        "margin_calls": 0,
+        "ma_break_exits": 0,
+        "bps_stop_events": 0,
+        "stock_stop_events": 1
+      }
+    },
+    "B_60pct_Options": {
+      "name": "60% Options (20% BPS / 20% Stocks)",
+      "config": {
+        "purestock_pct": 0.2,
+        "bps_pct": 0.2,
+        "force_options": true,
+        "max_option_risk_pct": 0.35,
+        "min_cash_pct": 0.05
+      },
+      "results": {
+        "final_nav": 104680.30721053437,
+        "total_return_pct": 4.680307210534374,
+        "total_pnl": 4680.3072105343745,
+        "sharpe": 0.41,
+        "max_drawdown": 28.09,
+        "win_rate": 85.71428571428571,
+        "num_trades": 7,
+        "bps_trades": 7,
+        "stock_trades": 0,
+        "total_option_premium": 20697.45857896888,
+        "total_option_pnl": 4763.097044850268,
+        "margin_calls": 0,
+        "ma_break_exits": 0,
+        "bps_stop_events": 1,
+        "stock_stop_events": 0
+      }
+    },
+    "C_80pct_Options": {
+      "name": "80% Options (30% BPS / 10% Stocks)",
+      "config": {
+        "purestock_pct": 0.1,
+        "bps_pct": 0.3,
+        "force_options": true,
+        "max_option_risk_pct": 0.5,
+        "min_cash_pct": 0.05
+      },
+      "results": {
+        "final_nav": 105955.77164201482,
+        "total_return_pct": 5.955771642014821,
+        "total_pnl": 5955.771642014821,
+        "sharpe": 0.59,
+        "max_drawdown": 42.7,
+        "win_rate": 85.71428571428571,
+        "num_trades": 7,
+        "bps_trades": 7,
+        "stock_trades": 0,
+        "total_option_premium": 31849.370754672073,
+        "total_option_pnl": 6083.169125033466,
+        "margin_calls": 0,
+        "ma_break_exits": 0,
+        "bps_stop_events": 1,
+        "stock_stop_events": 0
+      }
+    },
+    "D_100pct_Options": {
+      "name": "100% Options (40% BPS / 0% Stocks)",
+      "config": {
+        "purestock_pct": 0.0,
+        "bps_pct": 0.4,
+        "force_options": true,
+        "max_option_risk_pct": 0.6,
+        "min_cash_pct": 0.03
+      },
+      "results": {
+        "final_nav": 107489.14508465605,
+        "total_return_pct": 7.489145084656047,
+        "total_pnl": 7489.145084656047,
+        "sharpe": 0.81,
+        "max_drawdown": 56.69,
+        "win_rate": 85.71428571428571,
+        "num_trades": 7,
+        "bps_trades": 7,
+        "stock_trades": 0,
+        "total_option_premium": 44621.78984443653,
+        "total_option_pnl": 7667.632244033784,
+        "margin_calls": 0,
+        "ma_break_exits": 0,
+        "bps_stop_events": 1,
+        "stock_stop_events": 0
+      }
+    }
+  },
+  "recommendation": {
+    "best_scenario": "Baseline (5% Options / 35% Stocks)",
+    "optimal_bps_pct": 0.05,
+    "optimal_purestock_pct": 0.35,
+    "best_return": 12.20425227401669,
+    "best_sharpe": 0.57,
+    "best_max_dd": 50.52,
+    "best_win_rate": 100.0
+  }
+}

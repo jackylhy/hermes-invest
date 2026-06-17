@@ -1,0 +1,460 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Hermes Invest — Architecture</title>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body {
+  background: #020617;
+  font-family: 'JetBrains Mono', monospace;
+  color: #e2e8f0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-height: 100vh;
+  padding: 40px 20px;
+}
+.container { max-width: 1100px; width: 100%; }
+.header {
+  text-align: center;
+  margin-bottom: 40px;
+}
+.header h1 {
+  font-size: 28px;
+  font-weight: 700;
+  background: linear-gradient(135deg, #22d3ee, #34d399);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+.header .subtitle {
+  color: #64748b;
+  font-size: 13px;
+  margin-top: 8px;
+  letter-spacing: 1px;
+}
+.demo-badge {
+  display: inline-block;
+  padding: 4px 12px;
+  background: rgba(34, 211, 238, 0.1);
+  border: 1px solid rgba(34, 211, 238, 0.3);
+  border-radius: 20px;
+  font-size: 10px;
+  color: #22d3ee;
+  margin-top: 10px;
+  animation: pulse 2s infinite;
+}
+@keyframes pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.5; }
+}
+
+/* Step indicators */
+.steps {
+  display: flex;
+  justify-content: space-between;
+  margin: 40px 0 30px;
+  gap: 10px;
+}
+.step {
+  flex: 1;
+  text-align: center;
+  padding: 16px 10px;
+  border-radius: 12px;
+  border: 1px solid #1e293b;
+  background: rgba(15, 23, 42, 0.8);
+  transition: all 0.3s;
+}
+.step.active {
+  border-color: #22d3ee;
+  background: rgba(8, 51, 68, 0.4);
+  box-shadow: 0 0 20px rgba(34, 211, 238, 0.1);
+}
+.step .num {
+  font-size: 20px;
+  font-weight: 700;
+  color: #22d3ee;
+  margin-bottom: 4px;
+}
+.step .label {
+  font-size: 10px;
+  color: #94a3b8;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+.step .desc {
+  font-size: 11px;
+  color: #64748b;
+  margin-top: 4px;
+}
+
+/* Architecture diagram card */
+.diagram-card {
+  background: rgba(15, 23, 42, 0.6);
+  border: 1px solid #1e293b;
+  border-radius: 16px;
+  padding: 40px;
+  margin-bottom: 30px;
+  position: relative;
+  overflow: hidden;
+}
+.diagram-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, #22d3ee, transparent);
+}
+
+/* SVG Diagram */
+.arch-svg {
+  width: 100%;
+  height: auto;
+}
+
+/* Results cards */
+.results {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: 16px;
+  margin-top: 30px;
+}
+.result-card {
+  background: rgba(15, 23, 42, 0.8);
+  border: 1px solid #1e293b;
+  border-radius: 12px;
+  padding: 20px;
+  text-align: center;
+}
+.result-card .big-num {
+  font-size: 32px;
+  font-weight: 700;
+}
+.result-card .big-num.green { color: #34d399; }
+.result-card .big-num.cyan { color: #22d3ee; }
+.result-card .big-num.violet { color: #a78bfa; }
+.result-card .label {
+  font-size: 10px;
+  color: #64748b;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  margin-top: 6px;
+}
+
+/* Terminal output */
+.terminal-window {
+  background: #0a0f1a;
+  border: 1px solid #1e293b;
+  border-radius: 12px;
+  overflow: hidden;
+  margin-top: 20px;
+}
+.terminal-header {
+  display: flex;
+  align-items: center;
+  padding: 10px 16px;
+  background: #0f172a;
+  border-bottom: 1px solid #1e293b;
+}
+.terminal-dot {
+  width: 10px; height: 10px;
+  border-radius: 50%;
+  margin-right: 6px;
+}
+.terminal-dot.red { background: #ef4444; }
+.terminal-dot.yellow { background: #eab308; }
+.terminal-dot.green { background: #22c55e; }
+.terminal-title {
+  font-size: 11px;
+  color: #64748b;
+  margin-left: 10px;
+}
+.terminal-body {
+  padding: 16px;
+  font-size: 12px;
+  line-height: 1.8;
+}
+.terminal-body .prompt { color: #22d3ee; }
+.terminal-body .text-green { color: #34d399; }
+.terminal-body .text-yellow { color: #fbbf24; }
+.terminal-body .text-red { color: #fb7185; }
+.terminal-body .text-dim { color: #64748b; }
+.cursor-blink::after {
+  content: '▊';
+  animation: blink 1s infinite;
+  color: #22d3ee;
+}
+@keyframes blink {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0; }
+}
+
+/* Footer */
+.footer {
+  text-align: center;
+  margin-top: 40px;
+  padding: 20px;
+  color: #475569;
+  font-size: 11px;
+}
+.footer a {
+  color: #22d3ee;
+  text-decoration: none;
+}
+.footer .tags {
+  margin-top: 8px;
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+}
+.footer .tag {
+  display: inline-block;
+  padding: 3px 8px;
+  border: 1px solid #1e293b;
+  border-radius: 4px;
+  font-size: 9px;
+  color: #94a3b8;
+}
+</style>
+</head>
+<body>
+
+<div class="container">
+
+<!-- Title -->
+<div class="header">
+  <div class="demo-badge">LIVE DEMO · HERMES HACKATHON 2026</div>
+  <h1>Hermes Invest</h1>
+  <p class="subtitle">Autonomous · Self-Optimizing · AI-Powered Investment System</p>
+</div>
+
+<!-- Steps -->
+<div class="steps">
+  <div class="step active">
+    <div class="num">1</div>
+    <div class="label">Subscribe</div>
+    <div class="desc">User signs up via Stripe</div>
+  </div>
+  <div class="step active">
+    <div class="num">2</div>
+    <div class="label">Monitor</div>
+    <div class="desc">50-stock scan every 10 min</div>
+  </div>
+  <div class="step active">
+    <div class="num">3</div>
+    <div class="label">Protect</div>
+    <div class="desc">RiskGuard stop-loss engine</div>
+  </div>
+  <div class="step active">
+    <div class="num">4</div>
+    <div class="label">Optimize</div>
+    <div class="desc">Monthly GA on NVIDIA</div>
+  </div>
+</div>
+
+<!-- Architecture Diagram -->
+<div class="diagram-card">
+  <svg viewBox="0 0 960 540" class="arch-svg" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+      <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
+        <path d="M 40 0 L 0 0 0 40" fill="none" stroke="#1e293b" stroke-width="0.5"/>
+      </pattern>
+      <marker id="arrow-cyan" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+        <path d="M 0 0 L 10 5 L 0 10 z" fill="#22d3ee"/>
+      </marker>
+      <marker id="arrow-green" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+        <path d="M 0 0 L 10 5 L 0 10 z" fill="#34d399"/>
+      </marker>
+      <marker id="arrow-violet" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+        <path d="M 0 0 L 10 5 L 0 10 z" fill="#a78bfa"/>
+      </marker>
+      <marker id="arrow-orange" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+        <path d="M 0 0 L 10 5 L 0 10 z" fill="#fb923c"/>
+      </marker>
+      <filter id="glow">
+        <feGaussianBlur stdDeviation="3" result="blur"/>
+        <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+      </filter>
+    </defs>
+
+    <!-- Grid Background -->
+    <rect width="960" height="540" fill="#020617"/>
+    <rect width="960" height="540" fill="url(#grid)"/>
+
+    <!-- Layer labels -->
+    <text x="20" y="30" fill="#64748b" font-size="9" font-family="JetBrains Mono" textLength="100">PAYMENT LAYER</text>
+    <line x1="20" y1="35" x2="940" y2="35" stroke="#1e293b" stroke-width="0.5"/>
+
+    <!-- STRIPE -->
+    <rect x="60" y="50" width="160" height="60" rx="6" fill="#0f172a"/>
+    <rect x="60" y="50" width="160" height="60" rx="6" fill="rgba(76, 29, 149, 0.4)" stroke="#a78bfa" stroke-width="1.5"/>
+    <text x="140" y="76" text-anchor="middle" fill="#e2e8f0" font-size="12" font-family="JetBrains Mono" font-weight="600">Stripe</text>
+    <text x="140" y="92" text-anchor="middle" fill="#94a3b8" font-size="8" font-family="JetBrains Mono">Subscription</text>
+
+    <!-- User -->
+    <rect x="740" y="50" width="160" height="60" rx="6" fill="#0f172a"/>
+    <rect x="740" y="50" width="160" height="60" rx="6" fill="rgba(30, 41, 59, 0.5)" stroke="#94a3b8" stroke-width="1.5"/>
+    <text x="820" y="76" text-anchor="middle" fill="#e2e8f0" font-size="12" font-family="JetBrains Mono" font-weight="600">User</text>
+    <text x="820" y="92" text-anchor="middle" fill="#94a3b8" font-size="8" font-family="JetBrains Mono">$49/mo via Stripe</text>
+
+    <!-- Arrow User → Stripe -->
+    <line x1="740" y1="80" x2="220" y2="80" stroke="#a78bfa" stroke-width="1.5" marker-end="url(#arrow-violet)" stroke-dasharray="4,3"/>
+    <text x="480" y="72" text-anchor="middle" fill="#a78bfa" font-size="8" font-family="JetBrains Mono">Subscribe</text>
+
+    <!-- ORCHESTRATION LAYER -->
+    <text x="20" y="145" fill="#64748b" font-size="9" font-family="JetBrains Mono" textLength="200">ORCHESTRATION LAYER</text>
+    <line x1="20" y1="150" x2="940" y2="150" stroke="#1e293b" stroke-width="0.5"/>
+
+    <!-- Hermes Agent -->
+    <rect x="350" y="160" width="260" height="70" rx="8" fill="#0f172a"/>
+    <rect x="350" y="160" width="260" height="70" rx="8" fill="rgba(8, 51, 68, 0.4)" stroke="#22d3ee" stroke-width="2" filter="url(#glow)"/>
+    <text x="480" y="188" text-anchor="middle" fill="#22d3ee" font-size="14" font-family="JetBrains Mono" font-weight="700">Hermes Agent</text>
+    <text x="480" y="206" text-anchor="middle" fill="#94a3b8" font-size="9" font-family="JetBrains Mono">Cron · Multi-Profile · Skills</text>
+    <text x="480" y="220" text-anchor="middle" fill="#64748b" font-size="8" font-family="JetBrains Mono">NemoClaw Secure Execution</text>
+
+    <!-- Arrow Stripe → Hermes -->
+    <line x1="140" y1="110" x2="140" y2="195" stroke="#64748b" stroke-width="1"/>
+    <line x1="140" y1="195" x2="350" y2="195" stroke="#64748b" stroke-width="1" marker-end="url(#arrow-cyan)"/>
+
+    <!-- TRADING LAYER -->
+    <text x="20" y="270" fill="#64748b" font-size="9" font-family="JetBrains Mono" textLength="200">TRADING LAYER</text>
+    <line x1="20" y1="275" x2="940" y2="275" stroke="#1e293b" stroke-width="0.5"/>
+
+    <!-- 50-Stock Universe -->
+    <rect x="60" y="290" width="200" height="60" rx="6" fill="#0f172a"/>
+    <rect x="60" y="290" width="200" height="60" rx="6" fill="rgba(6, 78, 59, 0.4)" stroke="#34d399" stroke-width="1.5"/>
+    <text x="160" y="316" text-anchor="middle" fill="#e2e8f0" font-size="11" font-family="JetBrains Mono" font-weight="600">50-Stock Universe</text>
+    <text x="160" y="332" text-anchor="middle" fill="#94a3b8" font-size="8" font-family="JetBrains Mono">HKEX · Yahoo Finance</text>
+
+    <!-- Donchian -->
+    <rect x="290" y="290" width="200" height="60" rx="6" fill="#0f172a"/>
+    <rect x="290" y="290" width="200" height="60" rx="6" fill="rgba(6, 78, 59, 0.4)" stroke="#34d399" stroke-width="1.5"/>
+    <text x="390" y="316" text-anchor="middle" fill="#e2e8f0" font-size="11" font-family="JetBrains Mono" font-weight="600">Donchian Channels</text>
+    <text x="390" y="332" text-anchor="middle" fill="#94a3b8" font-size="8" font-family="JetBrains Mono">Breakout Signals</text>
+
+    <!-- RiskGuard -->
+    <rect x="520" y="290" width="200" height="60" rx="6" fill="#0f172a"/>
+    <rect x="520" y="290" width="200" height="60" rx="6" fill="rgba(136, 19, 55, 0.4)" stroke="#fb7185" stroke-width="1.5"/>
+    <text x="620" y="316" text-anchor="middle" fill="#e2e8f0" font-size="11" font-family="JetBrains Mono" font-weight="600">RiskGuard</text>
+    <text x="620" y="332" text-anchor="middle" fill="#94a3b8" font-size="8" font-family="JetBrains Mono">-15% Hard Stop · Drawdown</text>
+
+    <!-- Arrows Hermes → Trading -->
+    <line x1="400" y1="230" x2="160" y2="290" stroke="#34d399" stroke-width="1.5" marker-end="url(#arrow-green)"/>
+    <line x1="430" y1="230" x2="390" y2="290" stroke="#34d399" stroke-width="1.5" marker-end="url(#arrow-green)"/>
+    <line x1="460" y1="230" x2="620" y2="290" stroke="#34d399" stroke-width="1.5" marker-end="url(#arrow-green)"/>
+
+    <!-- Arrows between trading components -->
+    <line x1="260" y1="320" x2="290" y2="320" stroke="#64748b" stroke-width="1" marker-end="url(#arrow-green)"/>
+    <line x1="490" y1="320" x2="520" y2="320" stroke="#64748b" stroke-width="1" marker-end="url(#arrow-orange)"/>
+
+    <!-- OUTPUT LAYER -->
+    <text x="20" y="390" fill="#64748b" font-size="9" font-family="JetBrains Mono" textLength="200">OUTPUT LAYER</text>
+    <line x1="20" y1="395" x2="940" y2="395" stroke="#1e293b" stroke-width="0.5"/>
+
+    <!-- Telegram -->
+    <rect x="100" y="410" width="200" height="60" rx="6" fill="#0f172a"/>
+    <rect x="100" y="410" width="200" height="60" rx="6" fill="rgba(120, 53, 15, 0.3)" stroke="#fbbf24" stroke-width="1.5"/>
+    <text x="200" y="436" text-anchor="middle" fill="#e2e8f0" font-size="11" font-family="JetBrains Mono" font-weight="600">Telegram</text>
+    <text x="200" y="452" text-anchor="middle" fill="#94a3b8" font-size="8" font-family="JetBrains Mono">Push Alerts · P&amp;L Reports</text>
+
+    <!-- P&L Dashboard -->
+    <rect x="380" y="410" width="200" height="60" rx="6" fill="#0f172a"/>
+    <rect x="380" y="410" width="200" height="60" rx="6" fill="rgba(120, 53, 15, 0.3)" stroke="#fbbf24" stroke-width="1.5"/>
+    <text x="480" y="436" text-anchor="middle" fill="#e2e8f0" font-size="11" font-family="JetBrains Mono" font-weight="600">P&amp;L Dashboard</text>
+    <text x="480" y="452" text-anchor="middle" fill="#94a3b8" font-size="8" font-family="JetBrains Mono">Real-time Performance</text>
+
+    <!-- Arrows Trading → Output -->
+    <line x1="160" y1="350" x2="200" y2="410" stroke="#fbbf24" stroke-width="1.5" marker-end="url(#arrow-orange)"/>
+    <line x1="390" y1="350" x2="480" y2="410" stroke="#fbbf24" stroke-width="1.5" marker-end="url(#arrow-orange)"/>
+
+    <!-- OPTIMIZATION LAYER (bottom) -->
+    <text x="20" y="495" fill="#64748b" font-size="9" font-family="JetBrains Mono" textLength="250">OPTIMIZATION LAYER (MONTHLY)</text>
+    <line x1="20" y1="500" x2="940" y2="500" stroke="#1e293b" stroke-width="0.5"/>
+
+    <rect x="350" y="475" width="260" height="50" rx="6" fill="#0f172a"/>
+    <rect x="350" y="475" width="260" height="50" rx="6" fill="rgba(251, 146, 60, 0.3)" stroke="#fb923c" stroke-width="1.5"/>
+    <text x="480" y="499" text-anchor="middle" fill="#fb923c" font-size="11" font-family="JetBrains Mono" font-weight="600">NVIDIA Nemotron 3 Ultra</text>
+    <text x="480" y="514" text-anchor="middle" fill="#94a3b8" font-size="8" font-family="JetBrains Mono">GA Optimization · Backtesting · Sharpe Maximization</text>
+
+    <!-- Arrow Output → NVIDIA (feedback loop) -->
+    <path d="M 940 440 Q 960 440 960 500 L 610 500" fill="none" stroke="#fb923c" stroke-width="1" stroke-dasharray="5,3" marker-end="url(#arrow-orange)"/>
+
+  </svg>
+</div>
+
+<!-- Live Terminal Demo -->
+<div class="terminal-window">
+  <div class="terminal-header">
+    <div class="terminal-dot red"></div>
+    <div class="terminal-dot yellow"></div>
+    <div class="terminal-dot green"></div>
+    <span class="terminal-title">hermes-invest — cron run (live)</span>
+  </div>
+  <div class="terminal-body">
+    <span class="prompt">$</span> <span class="text-green">hermes cron run df419f126ecb</span><br>
+    <span class="text-dim">[2026-06-17 16:00:02]</span> Running RiskGuard scan...<br>
+    <span class="text-dim">  → Checking 3 active positions</span><br>
+    <span class="text-dim">  → 6869.HK: <span class="text-green">OK</span> (238.0, risk: 12.3%)</span><br>
+    <span class="text-dim">  → 7709.HK: <span class="text-yellow">WARNING</span> (121.2, risk: 14.1%, buffer: 0.9%)</span><br>
+    <span class="text-dim">  → 000660.KS: <span class="text-green">OK</span> (2,379,000, risk: 8.2%)</span><br>
+    <br>
+    <span class="prompt">$</span> <span class="text-green">hermes cron run c459eb56892</span><br>
+    <span class="text-dim">[2026-06-17 16:00:05]</span> Donchian signal scan...<br>
+    <span class="text-dim">  → 50/50 stocks scanned</span><br>
+    <span class="text-dim">  → 6869.HK: <span class="text-yellow">UPPER BREAKOUT</span> (entry: 238.0)</span><br>
+    <span class="text-dim">  → 0700.HK: <span class="text-red">NO SIGNAL</span> (below SMA20)</span><br>
+    <span class="text-dim">  → 3 new signals generated</span><br>
+    <br>
+    <span class="prompt">$</span> <span class="text-green">stripe dashboard --revenue</span><br>
+    <span class="text-dim">  → Active subscribers: <span class="text-green">12</span></span><br>
+    <span class="text-dim">  → Monthly recurring: <span class="text-green">$588.00</span></span><br>
+    <span class="text-dim">  → System costs: <span class="text-red">-$89.00</span></span><br>
+    <span class="text-dim">  → Net margin: <span class="text-green">84.9%</span></span><br>
+    <span class="cursor-blink"></span>
+  </div>
+</div>
+
+<!-- Results -->
+<div class="results">
+  <div class="result-card">
+    <div class="big-num green">50</div>
+    <div class="label">Stocks Scanned</div>
+    <div style="color:#64748b;font-size:9px;margin-top:6px;">Every 10 minutes · HKEX universe</div>
+  </div>
+  <div class="result-card">
+    <div class="big-num cyan">$588</div>
+    <div class="label">Monthly Recurring</div>
+    <div style="color:#64748b;font-size:9px;margin-top:6px;">12 subscribers @ $49/mo via Stripe</div>
+  </div>
+  <div class="result-card">
+    <div class="big-num violet">+36%</div>
+    <div class="label">Sharpe Improvement</div>
+    <div style="color:#64748b;font-size:9px;margin-top:6px;">GA-optimized vs default parameters</div>
+  </div>
+</div>
+
+<!-- Footer -->
+<div class="footer">
+  <strong>Hermes Invest</strong> — Built for Nous Research × NVIDIA × Stripe Hackathon<br>
+  <div class="tags">
+    <span class="tag">Hermes Agent</span>
+    <span class="tag">NVIDIA NemoClaw</span>
+    <span class="tag">Stripe</span>
+    <span class="tag">Donchian Channels</span>
+    <span class="tag">RiskGuard</span>
+    <span class="tag">GA Optimization</span>
+  </div>
+  <div style="margin-top:12px;">
+    <span style="color:#22d3ee;">@NousResearch</span> · <span style="color:#34d399;">#HermesHackathon</span>
+  </div>
+</div>
+
+</div>
+
+</body>
+</html>

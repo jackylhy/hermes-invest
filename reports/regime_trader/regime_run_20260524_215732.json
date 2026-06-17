@@ -1,0 +1,113 @@
+{
+  "system": "5-Regime Dynamic Switching",
+  "mode": "paper",
+  "dry_run": true,
+  "timestamp": "2026-05-24T21:57:32.353588",
+  "date": "2026-05-22",
+  "capital": 100000.0,
+  "regime": {
+    "classification": "BEAR_TRENDING",
+    "label": "Bear Trending 📉",
+    "strategy_assigned": "cash",
+    "indicators": {
+      "index_price": 268.96,
+      "index_ma50": 278.96,
+      "index_ma200": 300.12,
+      "index_adx": 11.52,
+      "index_vol20": 0.1864,
+      "index_vol_pct": 18.2,
+      "ma50_above_200ma": false,
+      "above_200ma": false
+    },
+    "recommendation": "DEFENSIVE — 100% Cash. Wait for trend reversal."
+  },
+  "multi_factor": {
+    "weights": {
+      "momentum": 0.4,
+      "trend": 0.3,
+      "low_vol": 0.3
+    },
+    "top_selection": [
+      "0005.HK",
+      "0388.HK"
+    ],
+    "scores": [
+      {
+        "ticker": "0005.HK",
+        "price": 143.9,
+        "score": 0.5606,
+        "momentum_score": 0.3602,
+        "trend_score": 0.6857,
+        "lowvol_score": -0.4853,
+        "ret3m_pct": 9.01,
+        "vol20": 0.3235,
+        "ma200_dist_pct": 22.86
+      },
+      {
+        "ticker": "0388.HK",
+        "price": 409.2,
+        "score": -0.2124,
+        "momentum_score": 0.1037,
+        "trend_score": -0.0504,
+        "lowvol_score": -0.2657,
+        "ret3m_pct": 2.59,
+        "vol20": 0.1772,
+        "ma200_dist_pct": -1.68
+      },
+      {
+        "ticker": "3690.HK",
+        "price": 81.35,
+        "score": -0.9506,
+        "momentum_score": -0.039,
+        "trend_score": -0.4752,
+        "lowvol_score": -0.4364,
+        "ret3m_pct": -0.97,
+        "vol20": 0.291,
+        "ma200_dist_pct": -15.84
+      },
+      {
+        "ticker": "0700.HK",
+        "price": 441.4,
+        "score": -1.734,
+        "momentum_score": -0.6425,
+        "trend_score": -0.6788,
+        "lowvol_score": -0.4127,
+        "ret3m_pct": -16.06,
+        "vol20": 0.2751,
+        "ma200_dist_pct": -22.63
+      }
+    ]
+  },
+  "regime_changes_6m": [
+    {
+      "date": "2026-02-16",
+      "from": "BULL_TRENDING",
+      "to": "BEAR_TRENDING"
+    },
+    {
+      "date": "2026-03-20",
+      "from": "BEAR_TRENDING",
+      "to": "BEAR_VOLATILE"
+    }
+  ],
+  "portfolio": {
+    "last_updated": "2026-05-24",
+    "total_invested": 100000.0,
+    "cash": 810.0,
+    "equity": 101540.0,
+    "holdings": {
+      "0005.HK": {
+        "shares": 700,
+        "avg_cost": 141.7,
+        "cost_basis": 99190.0,
+        "current_price": 143.9,
+        "market_value": 100730.0
+      }
+    },
+    "trade_count": 0
+  },
+  "trades_executed": [],
+  "nav_before": null,
+  "nav_after": null,
+  "total_return_pct": 0
+}

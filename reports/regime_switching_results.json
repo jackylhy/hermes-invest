@@ -1,0 +1,1510 @@
+{
+  "config": {
+    "initial_capital": 100000.0,
+    "commission_per_side": 0.0025,
+    "deployment_ratio": 0.9,
+    "tickers": [
+      "0700.HK",
+      "3690.HK",
+      "0388.HK",
+      "0005.HK"
+    ],
+    "period": "2025",
+    "trading_days": 246
+  },
+  "regime_strategies_5": {
+    "BULL_TRENDING": "multifactor_bps30",
+    "BULL_VOLATILE": "multifactor_bps10",
+    "RANGE_BOUND": "rsi_mr_bps5",
+    "BEAR_TRENDING": "cash",
+    "BEAR_VOLATILE": "ma_crossover_minimal"
+  },
+  "regime_strategies_2": {
+    "FAVORABLE": "multifactor_bps20",
+    "UNFAVORABLE": "cash"
+  },
+  "regime_distribution_5": {
+    "BULL_TRENDING": 82.9,
+    "BULL_VOLATILE": 17.1
+  },
+  "regime_distribution_2": {
+    "FAVORABLE": 100.0
+  },
+  "monthly_regimes_5": [
+    {
+      "date": "2025-01",
+      "regime": "BULL_TRENDING",
+      "strategy": "multifactor_bps30"
+    },
+    {
+      "date": "2025-01",
+      "regime": "BULL_TRENDING",
+      "strategy": "multifactor_bps30"
+    },
+    {
+      "date": "2025-02",
+      "regime": "BULL_TRENDING",
+      "strategy": "multifactor_bps30"
+    },
+    {
+      "date": "2025-02",
+      "regime": "BULL_TRENDING",
+      "strategy": "multifactor_bps30"
+    },
+    {
+      "date": "2025-02",
+      "regime": "BULL_TRENDING",
+      "strategy": "multifactor_bps30"
+    },
+    {
+      "date": "2025-03",
+      "regime": "BULL_VOLATILE",
+      "strategy": "multifactor_bps10"
+    },
+    {
+      "date": "2025-03",
+      "regime": "BULL_VOLATILE",
+      "strategy": "multifactor_bps10"
+    },
+    {
+      "date": "2025-03",
+      "regime": "BULL_VOLATILE",
+      "strategy": "multifactor_bps10"
+    },
+    {
+      "date": "2025-04",
+      "regime": "BULL_VOLATILE",
+      "strategy": "multifactor_bps10"
+    },
+    {
+      "date": "2025-04",
+      "regime": "BULL_TRENDING",
+      "strategy": "multifactor_bps30"
+    },
+    {
+      "date": "2025-04",
+      "regime": "BULL_TRENDING",
+      "strategy": "multifactor_bps30"
+    },
+    {
+      "date": "2025-05",
+      "regime": "BULL_VOLATILE",
+      "strategy": "multifactor_bps10"
+    },
+    {
+      "date": "2025-06",
+      "regime": "BULL_TRENDING",
+      "strategy": "multifactor_bps30"
+    },
+    {
+      "date": "2025-06",
+      "regime": "BULL_TRENDING",
+      "strategy": "multifactor_bps30"
+    },
+    {
+      "date": "2025-06",
+      "regime": "BULL_TRENDING",
+      "strategy": "multifactor_bps30"
+    },
+    {
+      "date": "2025-06",
+      "regime": "BULL_TRENDING",
+      "strategy": "multifactor_bps30"
+    },
+    {
+      "date": "2025-07",
+      "regime": "BULL_TRENDING",
+      "strategy": "multifactor_bps30"
+    },
+    {
+      "date": "2025-07",
+      "regime": "BULL_TRENDING",
+      "strategy": "multifactor_bps30"
+    },
+    {
+      "date": "2025-07",
+      "regime": "BULL_TRENDING",
+      "strategy": "multifactor_bps30"
+    },
+    {
+      "date": "2025-08",
+      "regime": "BULL_TRENDING",
+      "strategy": "multifactor_bps30"
+    },
+    {
+      "date": "2025-08",
+      "regime": "BULL_TRENDING",
+      "strategy": "multifactor_bps30"
+    },
+    {
+      "date": "2025-08",
+      "regime": "BULL_TRENDING",
+      "strategy": "multifactor_bps30"
+    },
+    {
+      "date": "2025-09",
+      "regime": "BULL_TRENDING",
+      "strategy": "multifactor_bps30"
+    },
+    {
+      "date": "2025-09",
+      "regime": "BULL_TRENDING",
+      "strategy": "multifactor_bps30"
+    },
+    {
+      "date": "2025-09",
+      "regime": "BULL_TRENDING",
+      "strategy": "multifactor_bps30"
+    },
+    {
+      "date": "2025-09",
+      "regime": "BULL_TRENDING",
+      "strategy": "multifactor_bps30"
+    },
+    {
+      "date": "2025-09",
+      "regime": "BULL_TRENDING",
+      "strategy": "multifactor_bps30"
+    },
+    {
+      "date": "2025-10",
+      "regime": "BULL_TRENDING",
+      "strategy": "multifactor_bps30"
+    },
+    {
+      "date": "2025-10",
+      "regime": "BULL_TRENDING",
+      "strategy": "multifactor_bps30"
+    },
+    {
+      "date": "2025-11",
+      "regime": "BULL_TRENDING",
+      "strategy": "multifactor_bps30"
+    },
+    {
+      "date": "2025-11",
+      "regime": "BULL_TRENDING",
+      "strategy": "multifactor_bps30"
+    },
+    {
+      "date": "2025-11",
+      "regime": "BULL_TRENDING",
+      "strategy": "multifactor_bps30"
+    },
+    {
+      "date": "2025-12",
+      "regime": "BULL_TRENDING",
+      "strategy": "multifactor_bps30"
+    },
+    {
+      "date": "2025-12",
+      "regime": "BULL_TRENDING",
+      "strategy": "multifactor_bps30"
+    },
+    {
+      "date": "2025-12",
+      "regime": "BULL_TRENDING",
+      "strategy": "multifactor_bps30"
+    },
+    {
+      "date": "2025-12",
+      "regime": "BULL_TRENDING",
+      "strategy": "multifactor_bps30"
+    },
+    {
+      "date": "2025-12",
+      "regime": "BULL_TRENDING",
+      "strategy": "multifactor_bps30"
+    }
+  ],
+  "monthly_regimes_2": [
+    {
+      "date": "2025-01",
+      "regime": "FAVORABLE",
+      "strategy": "multifactor_bps20"
+    },
+    {
+      "date": "2025-01",
+      "regime": "FAVORABLE",
+      "strategy": "multifactor_bps20"
+    },
+    {
+      "date": "2025-02",
+      "regime": "FAVORABLE",
+      "strategy": "multifactor_bps20"
+    },
+    {
+      "date": "2025-02",
+      "regime": "FAVORABLE",
+      "strategy": "multifactor_bps20"
+    },
+    {
+      "date": "2025-02",
+      "regime": "FAVORABLE",
+      "strategy": "multifactor_bps20"
+    },
+    {
+      "date": "2025-03",
+      "regime": "FAVORABLE",
+      "strategy": "multifactor_bps20"
+    },
+    {
+      "date": "2025-03",
+      "regime": "FAVORABLE",
+      "strategy": "multifactor_bps20"
+    },
+    {
+      "date": "2025-03",
+      "regime": "FAVORABLE",
+      "strategy": "multifactor_bps20"
+    },
+    {
+      "date": "2025-04",
+      "regime": "FAVORABLE",
+      "strategy": "multifactor_bps20"
+    },
+    {
+      "date": "2025-04",
+      "regime": "FAVORABLE",
+      "strategy": "multifactor_bps20"
+    },
+    {
+      "date": "2025-04",
+      "regime": "FAVORABLE",
+      "strategy": "multifactor_bps20"
+    },
+    {
+      "date": "2025-05",
+      "regime": "FAVORABLE",
+      "strategy": "multifactor_bps20"
+    },
+    {
+      "date": "2025-06",
+      "regime": "FAVORABLE",
+      "strategy": "multifactor_bps20"
+    },
+    {
+      "date": "2025-06",
+      "regime": "FAVORABLE",
+      "strategy": "multifactor_bps20"
+    },
+    {
+      "date": "2025-06",
+      "regime": "FAVORABLE",
+      "strategy": "multifactor_bps20"
+    },
+    {
+      "date": "2025-06",
+      "regime": "FAVORABLE",
+      "strategy": "multifactor_bps20"
+    },
+    {
+      "date": "2025-07",
+      "regime": "FAVORABLE",
+      "strategy": "multifactor_bps20"
+    },
+    {
+      "date": "2025-07",
+      "regime": "FAVORABLE",
+      "strategy": "multifactor_bps20"
+    },
+    {
+      "date": "2025-07",
+      "regime": "FAVORABLE",
+      "strategy": "multifactor_bps20"
+    },
+    {
+      "date": "2025-08",
+      "regime": "FAVORABLE",
+      "strategy": "multifactor_bps20"
+    },
+    {
+      "date": "2025-08",
+      "regime": "FAVORABLE",
+      "strategy": "multifactor_bps20"
+    },
+    {
+      "date": "2025-08",
+      "regime": "FAVORABLE",
+      "strategy": "multifactor_bps20"
+    },
+    {
+      "date": "2025-09",
+      "regime": "FAVORABLE",
+      "strategy": "multifactor_bps20"
+    },
+    {
+      "date": "2025-09",
+      "regime": "FAVORABLE",
+      "strategy": "multifactor_bps20"
+    },
+    {
+      "date": "2025-09",
+      "regime": "FAVORABLE",
+      "strategy": "multifactor_bps20"
+    },
+    {
+      "date": "2025-09",
+      "regime": "FAVORABLE",
+      "strategy": "multifactor_bps20"
+    },
+    {
+      "date": "2025-09",
+      "regime": "FAVORABLE",
+      "strategy": "multifactor_bps20"
+    },
+    {
+      "date": "2025-10",
+      "regime": "FAVORABLE",
+      "strategy": "multifactor_bps20"
+    },
+    {
+      "date": "2025-10",
+      "regime": "FAVORABLE",
+      "strategy": "multifactor_bps20"
+    },
+    {
+      "date": "2025-11",
+      "regime": "FAVORABLE",
+      "strategy": "multifactor_bps20"
+    },
+    {
+      "date": "2025-11",
+      "regime": "FAVORABLE",
+      "strategy": "multifactor_bps20"
+    },
+    {
+      "date": "2025-11",
+      "regime": "FAVORABLE",
+      "strategy": "multifactor_bps20"
+    },
+    {
+      "date": "2025-12",
+      "regime": "FAVORABLE",
+      "strategy": "multifactor_bps20"
+    },
+    {
+      "date": "2025-12",
+      "regime": "FAVORABLE",
+      "strategy": "multifactor_bps20"
+    },
+    {
+      "date": "2025-12",
+      "regime": "FAVORABLE",
+      "strategy": "multifactor_bps20"
+    },
+    {
+      "date": "2025-12",
+      "regime": "FAVORABLE",
+      "strategy": "multifactor_bps20"
+    },
+    {
+      "date": "2025-12",
+      "regime": "FAVORABLE",
+      "strategy": "multifactor_bps20"
+    }
+  ],
+  "switch_count_5": 5,
+  "switch_count_2": 1,
+  "results_by_return": [
+    {
+      "strategy": "Perfect Hindsight",
+      "final_nav": 194730.18,
+      "return_pct": 94.73,
+      "annualized_return_pct": 94.73,
+      "max_dd_pct": 0.0,
+      "sharpe": 999.0,
+      "win_rate_pct": 100.0,
+      "num_trades": 0,
+      "best_month_pct": 21.249893659504604,
+      "worst_month_pct": -17.974141714912772,
+      "note": "Theoretical upper bound - picks best strategy each month"
+    },
+    {
+      "strategy": "MA Crossover",
+      "final_nav": 145182.48,
+      "return_pct": 45.18,
+      "annualized_return_pct": 45.18,
+      "max_dd_pct": 18.51,
+      "sharpe": 1.86,
+      "win_rate_pct": 66.7,
+      "num_trades": 6,
+      "best_month_pct": 12.26,
+      "worst_month_pct": -3.89
+    },
+    {
+      "final_nav": 135934.8,
+      "return_pct": 35.93,
+      "annualized_return_pct": 35.93,
+      "max_dd_pct": 13.7,
+      "sharpe": 1.921,
+      "win_rate_pct": 82.5,
+      "num_trades": 40,
+      "best_month_pct": 9.96,
+      "worst_month_pct": -1.12,
+      "monthly_returns": {
+        "2025-01": -0.04,
+        "2025-02": 9.96,
+        "2025-03": 0.77,
+        "2025-04": -0.48,
+        "2025-05": 5.06,
+        "2025-06": 3.04,
+        "2025-07": 0.9,
+        "2025-08": 7.61,
+        "2025-09": -0.62,
+        "2025-10": -1.12,
+        "2025-11": 0.51,
+        "2025-12": 4.21
+      },
+      "regime_distribution": {
+        "FAVORABLE": 100.0
+      },
+      "equity": [
+        100000.0,
+        100000.0,
+        100000.0,
+        100000.0,
+        100000.0,
+        100000.0,
+        100000.0,
+        100000.0,
+        100000.0,
+        100000.0,
+        100000.0,
+        100000.0,
+        100000.0,
+        100000.0,
+        100000.0,
+        100000.0,
+        100000.0,
+        100000.0,
+        99964.25,
+        99802.54,
+        100881.48,
+        100370.58,
+        100925.73,
+        102289.13,
+        103095.16,
+        103528.44,
+        105592.42,
+        104855.73,
+        106003.15,
+        106651.54,
+        107648.45,
+        108043.43,
+        106299.15,
+        108272.42,
+        107277.05,
+        107823.05,
+        110401.34,
+        111124.48,
+        109747.4,
+        109691.53,
+        109830.09,
+        110737.91,
+        112885.01,
+        111355.9,
+        110713.82,
+        109111.23,
+        109457.67,
+        109237.54,
+        110113.88,
+        112266.08,
+        113572.08,
+        114176.51,
+        113656.31,
+        112270.46,
+        112477.71,
+        111109.14,
+        112017.96,
+        112339.57,
+        111955.37,
+        110540.85,
+        111136.64,
+        111343.81,
+        109722.64,
+        98892.5,
+        98715.46,
+        98531.93,
+        100936.77,
+        101385.73,
+        104908.65,
+        104507.18,
+        104785.67,
+        105748.45,
+        106795.44,
+        109161.41,
+        108554.83,
+        108608.79,
+        108643.35,
+        109722.77,
+        110605.28,
+        112654.2,
+        114176.02,
+        114307.2,
+        115207.87,
+        115379.8,
+        118847.72,
+        116710.61,
+        118802.16,
+        118335.06,
+        117749.11,
+        118361.63,
+        118677.6,
+        120228.03,
+        119249.83,
+        119553.52,
+        118762.73,
+        120028.91,
+        118736.45,
+        120094.32,
+        118352.64,
+        118342.55,
+        118141.27,
+        119454.55,
+        119610.74,
+        119453.78,
+        121071.66,
+        121003.27,
+        121230.95,
+        119925.45,
+        119966.62,
+        120836.95,
+        119860.93,
+        118775.36,
+        117051.02,
+        117926.8,
+        118289.69,
+        121147.04,
+        122708.99,
+        122399.71,
+        122286.25,
+        121940.13,
+        122540.04,
+        121727.22,
+        121368.2,
+        121083.03,
+        122551.72,
+        122247.12,
+        122623.23,
+        123808.27,
+        123355.22,
+        124328.15,
+        123777.96,
+        124289.29,
+        124868.22,
+        125157.3,
+        126012.11,
+        126883.99,
+        128965.04,
+        127070.52,
+        128449.04,
+        127441.17,
+        124488.99,
+        123638.22,
+        121184.16,
+        123055.42,
+        124178.18,
+        125602.91,
+        125765.47,
+        124764.41,
+        125075.24,
+        124868.69,
+        128440.08,
+        128777.2,
+        128994.31,
+        128519.5,
+        128499.79,
+        129020.88,
+        129365.14,
+        130620.46,
+        133491.34,
+        132278.3,
+        130482.75,
+        130202.21,
+        130403.87,
+        130695.27,
+        130262.16,
+        129671.55,
+        129140.0,
+        129474.68,
+        129533.74,
+        129769.98,
+        130360.59,
+        130301.53,
+        130734.64,
+        130833.08,
+        131069.32,
+        131679.62,
+        130301.53,
+        130399.96,
+        130163.72,
+        129651.86,
+        129730.61,
+        129474.68,
+        128943.13,
+        130124.35,
+        129886.83,
+        130562.91,
+        130128.29,
+        130611.2,
+        130466.33,
+        127279.09,
+        127037.63,
+        126603.01,
+        126264.97,
+        127037.63,
+        126747.88,
+        125782.06,
+        126361.55,
+        126506.43,
+        126554.72,
+        126651.3,
+        126844.47,
+        126313.26,
+        128486.37,
+        129210.75,
+        129101.29,
+        129197.88,
+        129053.01,
+        129149.58,
+        130743.9,
+        130403.42,
+        130646.62,
+        131570.81,
+        132105.86,
+        132494.99,
+        131814.01,
+        131424.88,
+        130208.86,
+        129333.32,
+        129236.03,
+        128020.01,
+        129090.11,
+        128846.91,
+        129236.03,
+        129917.01,
+        129858.27,
+        130441.96,
+        130685.17,
+        130782.45,
+        130928.37,
+        130685.17,
+        129760.98,
+        129955.55,
+        131025.65,
+        132144.4,
+        133749.56,
+        133214.5,
+        133214.5,
+        133846.84,
+        134430.53,
+        134722.38,
+        135695.2,
+        136181.61,
+        136959.87,
+        135987.05,
+        136522.1,
+        135934.8
+      ],
+      "switch_count": 1,
+      "monthly_regimes": [
+        {
+          "date": "2025-01",
+          "regime": "FAVORABLE",
+          "strategy": "multifactor_bps20"
+        },
+        {
+          "date": "2025-01",
+          "regime": "FAVORABLE",
+          "strategy": "multifactor_bps20"
+        },
+        {
+          "date": "2025-02",
+          "regime": "FAVORABLE",
+          "strategy": "multifactor_bps20"
+        },
+        {
+          "date": "2025-02",
+          "regime": "FAVORABLE",
+          "strategy": "multifactor_bps20"
+        },
+        {
+          "date": "2025-02",
+          "regime": "FAVORABLE",
+          "strategy": "multifactor_bps20"
+        },
+        {
+          "date": "2025-03",
+          "regime": "FAVORABLE",
+          "strategy": "multifactor_bps20"
+        },
+        {
+          "date": "2025-03",
+          "regime": "FAVORABLE",
+          "strategy": "multifactor_bps20"
+        },
+        {
+          "date": "2025-03",
+          "regime": "FAVORABLE",
+          "strategy": "multifactor_bps20"
+        },
+        {
+          "date": "2025-04",
+          "regime": "FAVORABLE",
+          "strategy": "multifactor_bps20"
+        },
+        {
+          "date": "2025-04",
+          "regime": "FAVORABLE",
+          "strategy": "multifactor_bps20"
+        },
+        {
+          "date": "2025-04",
+          "regime": "FAVORABLE",
+          "strategy": "multifactor_bps20"
+        },
+        {
+          "date": "2025-05",
+          "regime": "FAVORABLE",
+          "strategy": "multifactor_bps20"
+        },
+        {
+          "date": "2025-06",
+          "regime": "FAVORABLE",
+          "strategy": "multifactor_bps20"
+        },
+        {
+          "date": "2025-06",
+          "regime": "FAVORABLE",
+          "strategy": "multifactor_bps20"
+        },
+        {
+          "date": "2025-06",
+          "regime": "FAVORABLE",
+          "strategy": "multifactor_bps20"
+        },
+        {
+          "date": "2025-06",
+          "regime": "FAVORABLE",
+          "strategy": "multifactor_bps20"
+        },
+        {
+          "date": "2025-07",
+          "regime": "FAVORABLE",
+          "strategy": "multifactor_bps20"
+        },
+        {
+          "date": "2025-07",
+          "regime": "FAVORABLE",
+          "strategy": "multifactor_bps20"
+        },
+        {
+          "date": "2025-07",
+          "regime": "FAVORABLE",
+          "strategy": "multifactor_bps20"
+        },
+        {
+          "date": "2025-08",
+          "regime": "FAVORABLE",
+          "strategy": "multifactor_bps20"
+        },
+        {
+          "date": "2025-08",
+          "regime": "FAVORABLE",
+          "strategy": "multifactor_bps20"
+        },
+        {
+          "date": "2025-08",
+          "regime": "FAVORABLE",
+          "strategy": "multifactor_bps20"
+        },
+        {
+          "date": "2025-09",
+          "regime": "FAVORABLE",
+          "strategy": "multifactor_bps20"
+        },
+        {
+          "date": "2025-09",
+          "regime": "FAVORABLE",
+          "strategy": "multifactor_bps20"
+        },
+        {
+          "date": "2025-09",
+          "regime": "FAVORABLE",
+          "strategy": "multifactor_bps20"
+        },
+        {
+          "date": "2025-09",
+          "regime": "FAVORABLE",
+          "strategy": "multifactor_bps20"
+        },
+        {
+          "date": "2025-09",
+          "regime": "FAVORABLE",
+          "strategy": "multifactor_bps20"
+        },
+        {
+          "date": "2025-10",
+          "regime": "FAVORABLE",
+          "strategy": "multifactor_bps20"
+        },
+        {
+          "date": "2025-10",
+          "regime": "FAVORABLE",
+          "strategy": "multifactor_bps20"
+        },
+        {
+          "date": "2025-11",
+          "regime": "FAVORABLE",
+          "strategy": "multifactor_bps20"
+        },
+        {
+          "date": "2025-11",
+          "regime": "FAVORABLE",
+          "strategy": "multifactor_bps20"
+        },
+        {
+          "date": "2025-11",
+          "regime": "FAVORABLE",
+          "strategy": "multifactor_bps20"
+        },
+        {
+          "date": "2025-12",
+          "regime": "FAVORABLE",
+          "strategy": "multifactor_bps20"
+        },
+        {
+          "date": "2025-12",
+          "regime": "FAVORABLE",
+          "strategy": "multifactor_bps20"
+        },
+        {
+          "date": "2025-12",
+          "regime": "FAVORABLE",
+          "strategy": "multifactor_bps20"
+        },
+        {
+          "date": "2025-12",
+          "regime": "FAVORABLE",
+          "strategy": "multifactor_bps20"
+        },
+        {
+          "date": "2025-12",
+          "regime": "FAVORABLE",
+          "strategy": "multifactor_bps20"
+        }
+      ],
+      "strategy": "🔄 2-Regime Dynamic Switch"
+    },
+    {
+      "strategy": "Multi-Factor + 30% BPS",
+      "final_nav": 135934.8,
+      "return_pct": 35.93,
+      "annualized_return_pct": 35.93,
+      "max_dd_pct": 13.7,
+      "sharpe": 1.921,
+      "win_rate_pct": 82.5,
+      "num_trades": 40,
+      "best_month_pct": 9.96,
+      "worst_month_pct": -1.12
+    },
+    {
+      "strategy": "Multi-Factor + 20% BPS",
+      "final_nav": 135934.8,
+      "return_pct": 35.93,
+      "annualized_return_pct": 35.93,
+      "max_dd_pct": 13.7,
+      "sharpe": 1.921,
+      "win_rate_pct": 82.5,
+      "num_trades": 40,
+      "best_month_pct": 9.96,
+      "worst_month_pct": -1.12
+    },
+    {
+      "strategy": "Multi-Factor + 10% BPS",
+      "final_nav": 135934.8,
+      "return_pct": 35.93,
+      "annualized_return_pct": 35.93,
+      "max_dd_pct": 13.7,
+      "sharpe": 1.921,
+      "win_rate_pct": 82.5,
+      "num_trades": 40,
+      "best_month_pct": 9.96,
+      "worst_month_pct": -1.12
+    },
+    {
+      "strategy": "Multi-Factor only",
+      "final_nav": 126986.82,
+      "return_pct": 26.99,
+      "annualized_return_pct": 26.99,
+      "max_dd_pct": 14.17,
+      "sharpe": 1.539,
+      "win_rate_pct": 66.7,
+      "num_trades": 36,
+      "best_month_pct": 9.44,
+      "worst_month_pct": -1.7
+    },
+    {
+      "final_nav": 121654.12,
+      "return_pct": 21.65,
+      "annualized_return_pct": 21.65,
+      "max_dd_pct": 5.35,
+      "sharpe": 2.295,
+      "win_rate_pct": 80.6,
+      "num_trades": 36,
+      "best_month_pct": 9.96,
+      "worst_month_pct": -1.0,
+      "monthly_returns": {
+        "2025-01": -0.04,
+        "2025-02": 9.96,
+        "2025-03": 0.22,
+        "2025-04": 1.05,
+        "2025-05": 0.14,
+        "2025-06": 0.16,
+        "2025-07": 0.71,
+        "2025-08": 2.89,
+        "2025-09": -0.67,
+        "2025-10": -1.0,
+        "2025-11": 0.59,
+        "2025-12": 3.72
+      },
+      "regime_distribution": {
+        "BULL_TRENDING": 82.9,
+        "BULL_VOLATILE": 17.1
+      },
+      "equity": [
+        100000.0,
+        100000.0,
+        100000.0,
+        100000.0,
+        100000.0,
+        100000.0,
+        100000.0,
+        100000.0,
+        100000.0,
+        100000.0,
+        100000.0,
+        100000.0,
+        100000.0,
+        100000.0,
+        100000.0,
+        100000.0,
+        100000.0,
+        100000.0,
+        99964.25,
+        99802.54,
+        100881.48,
+        100370.58,
+        100925.73,
+        102289.13,
+        103095.16,
+        103528.44,
+        105592.42,
+        104855.73,
+        106003.15,
+        106651.54,
+        107648.45,
+        108043.43,
+        106299.15,
+        108272.42,
+        107277.05,
+        107823.05,
+        110401.34,
+        111124.48,
+        109747.4,
+        109505.12,
+        109505.12,
+        109505.12,
+        109505.12,
+        109505.12,
+        109505.12,
+        109505.12,
+        109505.12,
+        109505.12,
+        109505.12,
+        109505.12,
+        109505.12,
+        109505.12,
+        109505.12,
+        109505.12,
+        109505.12,
+        109505.12,
+        109505.12,
+        109505.12,
+        109505.12,
+        109751.19,
+        110346.99,
+        110363.75,
+        110363.75,
+        110363.75,
+        110363.75,
+        110363.75,
+        110363.75,
+        110363.75,
+        110363.75,
+        110363.75,
+        110363.75,
+        110363.75,
+        110363.75,
+        110363.75,
+        110363.75,
+        110363.75,
+        110363.75,
+        110363.75,
+        111501.59,
+        113345.73,
+        113345.73,
+        113345.73,
+        113345.73,
+        113345.73,
+        113345.73,
+        113345.73,
+        113345.73,
+        113345.73,
+        113345.73,
+        113345.73,
+        113345.73,
+        113345.73,
+        113345.73,
+        113345.73,
+        113345.73,
+        113345.73,
+        113345.73,
+        113345.73,
+        113508.07,
+        113286.35,
+        113286.35,
+        113286.35,
+        113286.35,
+        113286.35,
+        113286.35,
+        113286.35,
+        113286.35,
+        113286.35,
+        113286.35,
+        113286.35,
+        113286.35,
+        113286.35,
+        113286.35,
+        113286.35,
+        113286.35,
+        113286.35,
+        113286.35,
+        113286.35,
+        113286.35,
+        113463.07,
+        114034.22,
+        113259.73,
+        112905.51,
+        112577.21,
+        113950.06,
+        113602.33,
+        113944.9,
+        115129.94,
+        114720.02,
+        115592.3,
+        115085.25,
+        115553.45,
+        116084.46,
+        116344.78,
+        117079.79,
+        117922.92,
+        119793.11,
+        118013.6,
+        119382.54,
+        118403.43,
+        115820.23,
+        114846.2,
+        113874.86,
+        114263.4,
+        114496.52,
+        114982.19,
+        115293.02,
+        114885.06,
+        115195.89,
+        115137.61,
+        116089.52,
+        116031.24,
+        116050.66,
+        116070.09,
+        115506.71,
+        116225.51,
+        116322.64,
+        116886.02,
+        118323.6,
+        117604.81,
+        116847.16,
+        117060.86,
+        117162.81,
+        117454.21,
+        117021.1,
+        116430.49,
+        115898.94,
+        116233.62,
+        116292.68,
+        116528.92,
+        117119.53,
+        117060.47,
+        117493.58,
+        117592.02,
+        117828.26,
+        118438.56,
+        117060.47,
+        117158.9,
+        116922.66,
+        116410.8,
+        116489.55,
+        116233.62,
+        115702.07,
+        116883.29,
+        116672.19,
+        117213.05,
+        116865.35,
+        117251.68,
+        117135.78,
+        114585.99,
+        114392.83,
+        114045.13,
+        113774.69,
+        114392.83,
+        114161.03,
+        113388.37,
+        113851.96,
+        113967.86,
+        114006.5,
+        114083.76,
+        114238.3,
+        113813.33,
+        115551.82,
+        116131.32,
+        116038.31,
+        116134.9,
+        115990.02,
+        116086.6,
+        117680.92,
+        117340.44,
+        117583.64,
+        118507.82,
+        119042.87,
+        119432.0,
+        118751.02,
+        118361.9,
+        117145.87,
+        116270.33,
+        116173.05,
+        114957.02,
+        116027.13,
+        115783.92,
+        116173.05,
+        116854.02,
+        116821.87,
+        117288.82,
+        117483.38,
+        117561.21,
+        117677.95,
+        117483.38,
+        116744.04,
+        116899.69,
+        117755.77,
+        118650.77,
+        119934.9,
+        119506.85,
+        119506.85,
+        120012.72,
+        120479.67,
+        120713.15,
+        121491.41,
+        121880.54,
+        122503.15,
+        121724.89,
+        122152.93,
+        121654.12
+      ],
+      "switch_count": 5,
+      "monthly_regimes": [
+        {
+          "date": "2025-01",
+          "regime": "BULL_TRENDING",
+          "strategy": "multifactor_bps30"
+        },
+        {
+          "date": "2025-01",
+          "regime": "BULL_TRENDING",
+          "strategy": "multifactor_bps30"
+        },
+        {
+          "date": "2025-02",
+          "regime": "BULL_TRENDING",
+          "strategy": "multifactor_bps30"
+        },
+        {
+          "date": "2025-02",
+          "regime": "BULL_TRENDING",
+          "strategy": "multifactor_bps30"
+        },
+        {
+          "date": "2025-02",
+          "regime": "BULL_TRENDING",
+          "strategy": "multifactor_bps30"
+        },
+        {
+          "date": "2025-03",
+          "regime": "BULL_VOLATILE",
+          "strategy": "multifactor_bps10"
+        },
+        {
+          "date": "2025-03",
+          "regime": "BULL_VOLATILE",
+          "strategy": "multifactor_bps10"
+        },
+        {
+          "date": "2025-03",
+          "regime": "BULL_VOLATILE",
+          "strategy": "multifactor_bps10"
+        },
+        {
+          "date": "2025-04",
+          "regime": "BULL_VOLATILE",
+          "strategy": "multifactor_bps10"
+        },
+        {
+          "date": "2025-04",
+          "regime": "BULL_TRENDING",
+          "strategy": "multifactor_bps30"
+        },
+        {
+          "date": "2025-04",
+          "regime": "BULL_TRENDING",
+          "strategy": "multifactor_bps30"
+        },
+        {
+          "date": "2025-05",
+          "regime": "BULL_VOLATILE",
+          "strategy": "multifactor_bps10"
+        },
+        {
+          "date": "2025-06",
+          "regime": "BULL_TRENDING",
+          "strategy": "multifactor_bps30"
+        },
+        {
+          "date": "2025-06",
+          "regime": "BULL_TRENDING",
+          "strategy": "multifactor_bps30"
+        },
+        {
+          "date": "2025-06",
+          "regime": "BULL_TRENDING",
+          "strategy": "multifactor_bps30"
+        },
+        {
+          "date": "2025-06",
+          "regime": "BULL_TRENDING",
+          "strategy": "multifactor_bps30"
+        },
+        {
+          "date": "2025-07",
+          "regime": "BULL_TRENDING",
+          "strategy": "multifactor_bps30"
+        },
+        {
+          "date": "2025-07",
+          "regime": "BULL_TRENDING",
+          "strategy": "multifactor_bps30"
+        },
+        {
+          "date": "2025-07",
+          "regime": "BULL_TRENDING",
+          "strategy": "multifactor_bps30"
+        },
+        {
+          "date": "2025-08",
+          "regime": "BULL_TRENDING",
+          "strategy": "multifactor_bps30"
+        },
+        {
+          "date": "2025-08",
+          "regime": "BULL_TRENDING",
+          "strategy": "multifactor_bps30"
+        },
+        {
+          "date": "2025-08",
+          "regime": "BULL_TRENDING",
+          "strategy": "multifactor_bps30"
+        },
+        {
+          "date": "2025-09",
+          "regime": "BULL_TRENDING",
+          "strategy": "multifactor_bps30"
+        },
+        {
+          "date": "2025-09",
+          "regime": "BULL_TRENDING",
+          "strategy": "multifactor_bps30"
+        },
+        {
+          "date": "2025-09",
+          "regime": "BULL_TRENDING",
+          "strategy": "multifactor_bps30"
+        },
+        {
+          "date": "2025-09",
+          "regime": "BULL_TRENDING",
+          "strategy": "multifactor_bps30"
+        },
+        {
+          "date": "2025-09",
+          "regime": "BULL_TRENDING",
+          "strategy": "multifactor_bps30"
+        },
+        {
+          "date": "2025-10",
+          "regime": "BULL_TRENDING",
+          "strategy": "multifactor_bps30"
+        },
+        {
+          "date": "2025-10",
+          "regime": "BULL_TRENDING",
+          "strategy": "multifactor_bps30"
+        },
+        {
+          "date": "2025-11",
+          "regime": "BULL_TRENDING",
+          "strategy": "multifactor_bps30"
+        },
+        {
+          "date": "2025-11",
+          "regime": "BULL_TRENDING",
+          "strategy": "multifactor_bps30"
+        },
+        {
+          "date": "2025-11",
+          "regime": "BULL_TRENDING",
+          "strategy": "multifactor_bps30"
+        },
+        {
+          "date": "2025-12",
+          "regime": "BULL_TRENDING",
+          "strategy": "multifactor_bps30"
+        },
+        {
+          "date": "2025-12",
+          "regime": "BULL_TRENDING",
+          "strategy": "multifactor_bps30"
+        },
+        {
+          "date": "2025-12",
+          "regime": "BULL_TRENDING",
+          "strategy": "multifactor_bps30"
+        },
+        {
+          "date": "2025-12",
+          "regime": "BULL_TRENDING",
+          "strategy": "multifactor_bps30"
+        },
+        {
+          "date": "2025-12",
+          "regime": "BULL_TRENDING",
+          "strategy": "multifactor_bps30"
+        }
+      ],
+      "strategy": "🔄 5-Regime Dynamic Switch"
+    },
+    {
+      "strategy": "Buy & Hold",
+      "final_nav": 109877.15,
+      "return_pct": 9.88,
+      "annualized_return_pct": 9.88,
+      "max_dd_pct": 8.67,
+      "sharpe": 1.002,
+      "win_rate_pct": 50.0,
+      "num_trades": 4,
+      "best_month_pct": 4.54,
+      "worst_month_pct": -3.08
+    },
+    {
+      "strategy": "RSI Mean Reversion",
+      "final_nav": 103567.35,
+      "return_pct": 3.57,
+      "annualized_return_pct": 3.57,
+      "max_dd_pct": 10.46,
+      "sharpe": 0.319,
+      "win_rate_pct": 62.5,
+      "num_trades": 16,
+      "best_month_pct": 5.98,
+      "worst_month_pct": -4.94
+    },
+    {
+      "strategy": "100% Cash",
+      "final_nav": 100000.0,
+      "return_pct": 0.0,
+      "annualized_return_pct": 0.0,
+      "max_dd_pct": 0.0,
+      "sharpe": 0.0,
+      "win_rate_pct": 0.0,
+      "num_trades": 0,
+      "best_month_pct": 0.0,
+      "worst_month_pct": 0.0
+    },
+    {
+      "strategy": "Value (Low P/B proxy)",
+      "final_nav": 92645.79,
+      "return_pct": -7.35,
+      "annualized_return_pct": -7.35,
+      "max_dd_pct": 22.89,
+      "sharpe": -0.202,
+      "win_rate_pct": 42.9,
+      "num_trades": 14,
+      "best_month_pct": 10.78,
+      "worst_month_pct": -8.62
+    }
+  ],
+  "key_findings": {
+    "best_static": {
+      "strategy": "MA Crossover",
+      "final_nav": 145182.48,
+      "return_pct": 45.18,
+      "annualized_return_pct": 45.18,
+      "max_dd_pct": 18.51,
+      "sharpe": 1.86,
+      "win_rate_pct": 66.7,
+      "num_trades": 6,
+      "best_month_pct": 12.26,
+      "worst_month_pct": -3.89
+    },
+    "dynamic_5_regime": {
+      "final_nav": 121654.12,
+      "return_pct": 21.65,
+      "annualized_return_pct": 21.65,
+      "max_dd_pct": 5.35,
+      "sharpe": 2.295,
+      "win_rate_pct": 80.6,
+      "num_trades": 36,
+      "best_month_pct": 9.96,
+      "worst_month_pct": -1.0,
+      "regime_distribution": {
+        "BULL_TRENDING": 82.9,
+        "BULL_VOLATILE": 17.1
+      },
+      "switch_count": 5,
+      "strategy": "🔄 5-Regime Dynamic Switch"
+    },
+    "dynamic_2_regime": {
+      "final_nav": 135934.8,
+      "return_pct": 35.93,
+      "annualized_return_pct": 35.93,
+      "max_dd_pct": 13.7,
+      "sharpe": 1.921,
+      "win_rate_pct": 82.5,
+      "num_trades": 40,
+      "best_month_pct": 9.96,
+      "worst_month_pct": -1.12,
+      "regime_distribution": {
+        "FAVORABLE": 100.0
+      },
+      "switch_count": 1,
+      "strategy": "🔄 2-Regime Dynamic Switch"
+    }
+  }
+}

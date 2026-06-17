@@ -1,0 +1,195 @@
+# ── Hermes Invest Options Overlay Configuration ──
+# Options overlay 配置，疊加喺 Donchian/stock backtest 之上。
+# 每個 ticker 可以獨立控制開咩期權策略同 capital allocation。
+#
+# BPS (Bull Put Spread): Sell put spread on uptrend stocks, 收 premium
+# Covered Call: Sell OTM calls on held stocks, 收 premium
+# CSP (Cash-Secured Put): Sell puts to enter stocks at discount
+#
+# 根據 combo backtest 結果:
+#   BPS 效益最高 (30% allocation → +69.2% option P&L)
+#   Covered Call 牛市 cap upside
+#   CSP 在大跌市嚴重虧損 (-26.58%)
+
+# ── Optimal per-ticker configs (from optimize_options_overlay.py scan, 2025 backtest) ──
+#   0005.HK: BPS 30% tight (98/96) → opt +190,930 (94% win)
+#   2318.HK: BPS 30% tight (98/96) → opt +121,361 (76% win)
+#   0700.HK: BPS 30% wide (95/90)  → opt +71,410 (88% win)
+#   9988.HK: BPS 30% wide (95/90)  → opt +46,931 (71% win)
+#   3690.HK: BPS 30% wide (95/90)  → opt +28,476 (76% win)
+#
+# Dynamic IV, stop-loss, and most Covered Call combos hurt returns.
+# Exception: 0700.HK + CC 105% 50% cover adds +7.07%
+
+default:
+  dte: 30
+  bps:
+    enabled: true
+    capital_pct: 0.15
+    short_strike_pct: 0.95
+    long_strike_pct: 0.90
+  covered_call:
+    enabled: false
+    cover_pct: 0.50
+    strike_pct: 1.05
+  cash_secured_put:
+    enabled: false
+    capital_pct: 0.10
+    strike_pct: 0.95
+
+per_ticker:
+  # ── Optimized 1 ticker (old optimized removed — not in current universe) ──
+  "0005.HK":
+    bps:
+      enabled: true
+      capital_pct: 0.30
+      short_strike_pct: 0.98
+      long_strike_pct: 0.96
+
+  # ── 21 tickers (default BPS 30% wide 95/90) ──
+  "0002.HK":
+    bps:
+      enabled: true
+      capital_pct: 0.30
+      short_strike_pct: 0.95
+      long_strike_pct: 0.90
+
+  "0012.HK":
+    bps:
+      enabled: true
+      capital_pct: 0.30
+      short_strike_pct: 0.95
+      long_strike_pct: 0.90
+
+  "0066.HK":
+    bps:
+      enabled: true
+      capital_pct: 0.30
+      short_strike_pct: 0.95
+      long_strike_pct: 0.90
+
+  "0290.HK":
+    bps:
+      enabled: true
+      capital_pct: 0.30
+      short_strike_pct: 0.95
+      long_strike_pct: 0.90
+
+  "0728.HK":
+    bps:
+      enabled: true
+      capital_pct: 0.30
+      short_strike_pct: 0.95
+      long_strike_pct: 0.90
+
+  "0762.HK":
+    bps:
+      enabled: true
+      capital_pct: 0.30
+      short_strike_pct: 0.95
+      long_strike_pct: 0.90
+
+  "0939.HK":
+    bps:
+      enabled: true
+      capital_pct: 0.30
+      short_strike_pct: 0.95
+      long_strike_pct: 0.90
+
+  "0941.HK":
+    bps:
+      enabled: true
+      capital_pct: 0.30
+      short_strike_pct: 0.95
+      long_strike_pct: 0.90
+
+  "1038.HK":
+    bps:
+      enabled: true
+      capital_pct: 0.30
+      short_strike_pct: 0.95
+      long_strike_pct: 0.90
+
+  "1288.HK":
+    bps:
+      enabled: true
+      capital_pct: 0.30
+      short_strike_pct: 0.95
+      long_strike_pct: 0.90
+
+  "1398.HK":
+    bps:
+      enabled: true
+      capital_pct: 0.30
+      short_strike_pct: 0.95
+      long_strike_pct: 0.90
+
+  "1801.HK":
+    bps:
+      enabled: true
+      capital_pct: 0.30
+      short_strike_pct: 0.95
+      long_strike_pct: 0.90
+
+  "1810.HK":
+    bps:
+      enabled: true
+      capital_pct: 0.30
+      short_strike_pct: 0.95
+      long_strike_pct: 0.90
+
+  "1888.HK":
+    bps:
+      enabled: true
+      capital_pct: 0.30
+      short_strike_pct: 0.95
+      long_strike_pct: 0.90
+
+  "1919.HK":
+    bps:
+      enabled: true
+      capital_pct: 0.30
+      short_strike_pct: 0.95
+      long_strike_pct: 0.90
+
+  "2269.HK":
+    bps:
+      enabled: true
+      capital_pct: 0.30
+      short_strike_pct: 0.95
+      long_strike_pct: 0.90
+
+  "2319.HK":
+    bps:
+      enabled: true
+      capital_pct: 0.30
+      short_strike_pct: 0.95
+      long_strike_pct: 0.90
+
+  "2388.HK":
+    bps:
+      enabled: true
+      capital_pct: 0.30
+      short_strike_pct: 0.95
+      long_strike_pct: 0.90
+
+  "2601.HK":
+    bps:
+      enabled: true
+      capital_pct: 0.30
+      short_strike_pct: 0.95
+      long_strike_pct: 0.90
+
+  "3988.HK":
+    bps:
+      enabled: true
+      capital_pct: 0.30
+      short_strike_pct: 0.95
+      long_strike_pct: 0.90
+
+  "9961.HK":
+    bps:
+      enabled: true
+      capital_pct: 0.30
+      short_strike_pct: 0.95
+      long_strike_pct: 0.90

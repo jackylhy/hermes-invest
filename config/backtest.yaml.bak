@@ -1,0 +1,113 @@
+# ── Hermes Invest Backtest Configuration ──
+# 中心化回測配置 — 所有 scripts/ 腳本共用參數
+# 修改策略參數只需改呢個 file
+
+# 目標股票（核心 3 隻）
+tickers:
+  - "0005.HK"
+  - "0700.HK"
+  - "2318.HK"
+  - "3690.HK"
+  - "9988.HK"
+
+# 預設 Donchian 參數（未在 strategies 定義嘅股票使用）
+default_donchian:
+  strategy: Donchian
+  lookback: 20
+  exit: 10
+  atr_stop: 2.0
+
+# 🏆 Options Overlay Optimization Results (2025 backtest):
+# Grid search over lookback(10-40) × exit(5-20) × atr_stop(1.0-4.0)
+# + advanced features (stop_loss, max_hold_days, position_sizing)
+# + Best BPS overlay per ticker (swept allocation 10-30%, spread wide/mid/tight)
+#
+# Final Combined Returns (stock + BPS options):
+#   0005.HK: stock +120.75% + opt +190,930 = +311.68%  (lb=10 exit=20 atr=3.0, BPS 30% tight)
+#   2318.HK: stock +61.91%  + opt +121,361 = +183.27%  (lb=15 exit=15 atr=4.0 + HOLD90d, BPS 30% tight)
+#   0700.HK: stock +53.20%  + opt +71,410  = +124.61%  (lb=40 exit=10 atr=2.0, BPS 30% wide)
+#   9988.HK: stock +71.99%  + opt +46,931  = +118.92%  (lb=40 exit=5 atr=2.0 + HOLD30d, BPS 30% wide)
+#   3690.HK: stock +75.18%  + opt +28,476  = +103.66%  (lb=25 exit=10 atr=3.0 + Kelly, BPS 30% wide)
+#
+# 出場 + 持倉層面優化參數（optional，唔設就用預設值）:
+#   stop_loss_pct     — 固定 % 止蝕, 0 = 唔用 (eg 8.0 = 買入價 -8%)
+#   max_hold_days     — 最長持倉日數, 0 = 唔限制
+#   position_sizing   — full / kelly / volatility
+#   target_volatility — volatility scaling 用嘅年化目標波動率
+#   volume_filter     — True/False, 突破日需要成交量確認
+#   volume_ma_period  — 成交量均線 period (default 20)
+#   volume_multiplier — 成交量 threshold 倍數 (default 1.5)
+strategies:
+  "0700.HK":
+    strategy: Donchian
+    lookback: 40
+    exit: 10
+    atr_stop: 2.0
+    # 長週期趨勢跟蹤，BPS 30% wide overlay
+    stop_loss_pct: 0
+    max_hold_days: 0
+    position_sizing: full
+  "0005.HK":
+    strategy: Donchian
+    lookback: 10
+    exit: 20
+    atr_stop: 3.0
+    # 短週期 high-frequency，配合 tight BPS 98/96
+    stop_loss_pct: 0
+    max_hold_days: 0
+    position_sizing: full
+  "2318.HK":
+    strategy: Donchian
+    lookback: 15
+    exit: 15
+    atr_stop: 4.0
+    # 中週期 + 長 hold 限制，配合 tight BPS 98/96
+    stop_loss_pct: 0
+    max_hold_days: 90
+    position_sizing: full
+  "3690.HK":
+    strategy: Donchian
+    lookback: 25
+    exit: 10
+    atr_stop: 3.0
+    # 中週期 + Kelly sizing 控制風險，BPS 30% wide
+    stop_loss_pct: 5.0
+    max_hold_days: 60
+    position_sizing: kelly
+  "9988.HK":
+    strategy: Donchian
+    lookback: 40
+    exit: 5
+    atr_stop: 2.0
+    # 長週期突破 + HOLD30d 鎖利，BPS 30% wide
+    stop_loss_pct: 8.0
+    max_hold_days: 30
+    position_sizing: full
+
+# System A (嚴格篩選) — 共用參數
+system_a:
+  min_volatility: 1.2       # 波動率 > 1.2%
+  max_drawdown: 20.0        # 最大回撤 < 20%
+  min_trend_strength: 0.25  # 趨勢強度 > 0.25 (grid search 後放寬，3690/9988 新參數在中等趨勢已可獲利)
+
+# System B (觀察突破) — 共用參數
+system_b:
+  min_volatility: 1.2
+  max_drawdown: 90.0
+  min_trend_strength: -0.1
+  breakout_period: 20
+  breakout_multiplier: 1.5
+  volume_multiplier: 2.0
+
+# Walk-Forward 驗證
+walk_forward:
+  train_end: "2025-01-01"
+  test_start: "2025-01-01"
+
+# 組合參數
+portfolio:
+  initial_capital: 100000
+  commission_rate: 0.0013    # 手續費 0.13%
+  min_commission: 2.0        # 最低手續費 HKD 2
+  bid_ask_spread: 0.003      # 買賣差價 0.3%
+  slippage: 0.003            # 滑點 0.3%

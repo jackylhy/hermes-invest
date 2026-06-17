@@ -1,0 +1,32 @@
+{
+  "timestamp": "20260525_125915",
+  "prices": {
+    "0700.HK": 0.0,
+    "3690.HK": 0.0,
+    "0388.HK": 0.0,
+    "0005.HK": 0.0
+  },
+  "ma_200": {
+    "0700.HK": 0.0,
+    "3690.HK": 0.0,
+    "0388.HK": 0.0,
+    "0005.HK": 0.0
+  },
+  "above_ma": {
+    "0700.HK": false,
+    "3690.HK": false,
+    "0388.HK": false,
+    "0005.HK": false
+  },
+  "sell_orders": [
+    {
+      "ticker": "0005.HK",
+      "shares": 700,
+      "est_proceeds": 0.0
+    }
+  ],
+  "buy_orders": [],
+  "new_allocation": {},
+  "cash_remaining": 810.0021362304688,
+  "total_value": 810.0021362304688
+}

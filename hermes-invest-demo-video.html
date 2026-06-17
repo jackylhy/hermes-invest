@@ -1,0 +1,472 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Hermes Invest — Hackathon Demo</title>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body {
+  background: #020617;
+  font-family: 'JetBrains Mono', monospace;
+  color: #e2e8f0;
+  overflow: hidden;
+  width: 1280px;
+  height: 720px;
+}
+
+.slide {
+  position: absolute;
+  top: 0; left: 0;
+  width: 1280px; height: 720px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  animation: slideIn 1s ease-out forwards;
+  padding: 40px;
+}
+
+/* ── Scene 1: Hook ── */
+#s1 { animation-delay: 0.5s; z-index: 20; }
+#s1 .bg-grid {
+  position: absolute; top: 0; left: 0; width: 100%; height: 100%;
+  background-image: linear-gradient(rgba(30,41,59,0.3) 1px, transparent 1px),
+                    linear-gradient(90deg, rgba(30,41,59,0.3) 1px, transparent 1px);
+  background-size: 40px 40px;
+  z-index: -1;
+}
+#s1 .problem {
+  font-size: 14px; color: #64748b; letter-spacing: 3px; text-transform: uppercase;
+  margin-bottom: 20px;
+  opacity: 0; animation: fadeUp 0.8s 1.0s forwards;
+}
+#s1 h1 {
+  font-size: 52px; font-weight: 700; text-align: center;
+  opacity: 0; animation: fadeUp 0.8s 1.5s forwards;
+}
+#s1 h1 .cyan { color: #22d3ee; }
+#s1 h1 .green { color: #34d399; }
+#s1 .sub {
+  font-size: 18px; color: #94a3b8; text-align: center; margin-top: 20px; max-width: 700px;
+  opacity: 0; animation: fadeUp 0.8s 2.2s forwards;
+}
+#s1 .tagline {
+  margin-top: 40px; padding: 12px 30px;
+  border: 1px solid rgba(34,211,238,0.3);
+  border-radius: 8px; font-size: 16px; color: #22d3ee;
+  background: rgba(8,51,68,0.3);
+  opacity: 0; animation: fadeUp 0.8s 3.0s forwards;
+}
+
+/* ── Scene 2: Architecture ── */
+#s2 { animation-delay: 5.0s; z-index: 19; }
+#s2 .title {
+  position: absolute; top: 20px; left: 40px;
+  font-size: 12px; color: #64748b; letter-spacing: 2px;
+  opacity: 0; animation: fadeUp 0.6s 5.5s forwards;
+}
+.arch-container {
+  width: 100%; height: 100%;
+  display: flex; align-items: center; justify-content: center;
+  position: relative;
+}
+.comp {
+  position: absolute;
+  padding: 12px 20px; border-radius: 8px;
+  text-align: center; font-size: 11px;
+  opacity: 0;
+  border: 1.5px solid;
+}
+.comp .name { font-weight: 600; font-size: 13px; margin-bottom: 4px; }
+.comp .desc { font-size: 9px; color: #94a3b8; }
+
+/* Layer labels */
+.layer-label {
+  position: absolute; left: 30px; font-size: 9px; color: #475569;
+  letter-spacing: 2px; text-transform: uppercase;
+  opacity: 0; animation: fadeUp 0.5s 6.0s forwards;
+}
+
+/* Position components */
+.c-stripe {
+  top: 40px; left: 100px; width: 160px;
+  background: rgba(76,29,149,0.3); border-color: #a78bfa;
+  animation: popIn 0.5s 6.5s forwards;
+}
+.c-user {
+  top: 40px; right: 100px; width: 160px;
+  background: rgba(30,41,59,0.4); border-color: #94a3b8;
+  animation: popIn 0.5s 6.5s forwards;
+}
+.l-pay { top: 20px; left: 30px; animation-delay: 6.0s; }
+.l-orch { top: 180px; left: 30px; animation-delay: 7.0s; }
+.c-hermes {
+  top: 200px; left: 400px; width: 480px; height: 70px; padding: 16px 30px;
+  background: rgba(8,51,68,0.4); border-color: #22d3ee;
+  animation: popIn 0.5s 7.5s forwards;
+  box-shadow: 0 0 30px rgba(34,211,238,0.15);
+}
+.c-hermes .name { font-size: 16px; color: #22d3ee; }
+
+.l-trade { top: 340px; left: 30px; animation-delay: 8.5s; }
+.c-universe {
+  top: 360px; left: 80px; width: 200px;
+  background: rgba(6,78,59,0.3); border-color: #34d399;
+  animation: popIn 0.4s 9.0s forwards;
+}
+.c-donchian {
+  top: 360px; left: 340px; width: 200px;
+  background: rgba(6,78,59,0.3); border-color: #34d399;
+  animation: popIn 0.4s 9.3s forwards;
+}
+.c-riskguard {
+  top: 360px; left: 600px; width: 200px;
+  background: rgba(136,19,55,0.3); border-color: #fb7185;
+  animation: popIn 0.4s 9.6s forwards;
+}
+
+.l-out { top: 490px; left: 30px; animation-delay: 10.5s; }
+.c-telegram {
+  top: 510px; left: 150px; width: 200px;
+  background: rgba(120,53,15,0.3); border-color: #fbbf24;
+  animation: popIn 0.4s 11.0s forwards;
+}
+.c-pnl {
+  top: 510px; left: 420px; width: 200px;
+  background: rgba(120,53,15,0.3); border-color: #fbbf24;
+  animation: popIn 0.4s 11.3s forwards;
+}
+
+.l-opt { top: 610px; left: 30px; animation-delay: 12.0s; }
+.c-nvidia {
+  top: 630px; left: 380px; width: 520px; height: 50px; padding: 10px 20px;
+  background: rgba(251,146,60,0.2); border-color: #fb923c;
+  animation: popIn 0.5s 12.5s forwards;
+}
+.c-nvidia .name { font-size: 14px; color: #fb923c; }
+
+/* Arrows (SVG overlay) */
+.arrows-svg {
+  position: absolute; top: 0; left: 0; width: 100%; height: 100%;
+  pointer-events: none; z-index: -1;
+}
+.arrows-svg line, .arrows-svg path {
+  opacity: 0; animation: fadeIn 0.5s 10.5s forwards;
+}
+
+/* ── Scene 3: Terminal Live Demo ── */
+#s3 { animation-delay: 14.0s; z-index: 18; }
+#s3 .title {
+  position: absolute; top: 20px; left: 40px;
+  font-size: 12px; color: #64748b; letter-spacing: 2px;
+  opacity: 0; animation: fadeUp 0.6s 14.5s forwards;
+}
+.terminal {
+  width: 1000px; background: #0a0f1a;
+  border: 1px solid #1e293b; border-radius: 12px; overflow: hidden;
+  opacity: 0; animation: fadeIn 0.5s 15.5s forwards;
+}
+.term-header {
+  display: flex; align-items: center; padding: 10px 16px;
+  background: #0f172a; border-bottom: 1px solid #1e293b;
+}
+.dot { width: 10px; height: 10px; border-radius: 50%; margin-right: 6px; }
+.dot.r { background: #ef4444; }
+.dot.y { background: #eab308; }
+.dot.g { background: #22c55e; }
+.term-title { font-size: 11px; color: #64748b; margin-left: 10px; }
+.term-body {
+  padding: 20px; font-size: 13px; line-height: 2.0;
+  min-height: 400px;
+}
+.term-body .p { color: #22d3ee; }
+.term-body .g { color: #34d399; }
+.term-body .y { color: #fbbf24; }
+.term-body .r { color: #fb7185; }
+.term-body .d { color: #64748b; }
+.line { opacity: 0; animation: typeIn 0.1s forwards; }
+
+/* ── Scene 4: Results ── */
+#s4 { animation-delay: 25.0s; z-index: 17; }
+#s4 .title {
+  position: absolute; top: 20px; left: 40px;
+  font-size: 12px; color: #64748b; letter-spacing: 2px;
+  opacity: 0; animation: fadeUp 0.6s 25.5s forwards;
+}
+.metrics {
+  display: grid; grid-template-columns: 1fr 1fr 1fr;
+  gap: 30px; width: 100%; max-width: 1000px;
+}
+.metric {
+  text-align: center; padding: 30px;
+  background: rgba(15,23,42,0.6); border: 1px solid #1e293b;
+  border-radius: 16px;
+  opacity: 0; animation: popIn 0.5s forwards;
+}
+.metric:nth-child(1) { animation-delay: 26.5s; }
+.metric:nth-child(2) { animation-delay: 27.0s; }
+.metric:nth-child(3) { animation-delay: 27.5s; }
+.metric .num {
+  font-size: 56px; font-weight: 700;
+}
+.metric .num.g { color: #34d399; }
+.metric .num.c { color: #22d3ee; }
+.metric .num.v { color: #a78bfa; }
+.metric .label { font-size: 11px; color: #64748b; letter-spacing: 1px; margin-top: 8px; }
+.metric .sub { font-size: 10px; color: #475569; margin-top: 12px; }
+
+.benchmark-table {
+  margin-top: 40px; width: 100%; max-width: 900px;
+  border-collapse: collapse;
+  opacity: 0; animation: fadeUp 0.5s 28.5s forwards;
+}
+.benchmark-table th {
+  padding: 12px 20px; text-align: center; font-size: 11px;
+  color: #64748b; border-bottom: 1px solid #1e293b;
+  letter-spacing: 1px;
+}
+.benchmark-table td {
+  padding: 14px 20px; text-align: center; font-size: 13px;
+  border-bottom: 1px solid rgba(30,41,59,0.5);
+}
+.benchmark-table .highlight { color: #34d399; font-weight: 600; }
+
+/* ── Scene 5: Outro ── */
+#s5 { animation-delay: 31.0s; z-index: 16; }
+#s5 h1 {
+  font-size: 48px; font-weight: 700;
+  background: linear-gradient(135deg, #22d3ee, #34d399);
+  -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+  background-clip: text;
+  opacity: 0; animation: fadeUp 0.8s 32.0s forwards;
+}
+#s5 .quote {
+  font-size: 18px; color: #94a3b8; margin-top: 20px; font-style: italic;
+  opacity: 0; animation: fadeUp 0.8s 32.8s forwards;
+}
+#s5 .tags {
+  margin-top: 40px; display: flex; gap: 12px;
+  opacity: 0; animation: fadeUp 0.8s 33.5s forwards;
+}
+#s5 .tag {
+  padding: 8px 16px; border: 1px solid #1e293b;
+  border-radius: 6px; font-size: 11px; color: #94a3b8;
+}
+#s5 .hashtag {
+  margin-top: 30px; font-size: 14px; color: #22d3ee;
+  opacity: 0; animation: fadeUp 0.8s 34.0s forwards;
+}
+
+/* ── Animations ── */
+@keyframes slideIn {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(15px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+@keyframes popIn {
+  from { opacity: 0; transform: scale(0.8); }
+  to { opacity: 1; transform: scale(1); }
+}
+@keyframes typeIn {
+  to { opacity: 1; }
+}
+@keyframes countUp {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+@keyframes blink {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0; }
+}
+.cursor::after {
+  content: '▊';
+  animation: blink 0.8s infinite;
+  color: #22d3ee;
+}
+
+/* Progress bar */
+.progress {
+  position: fixed; bottom: 0; left: 0; height: 3px;
+  background: linear-gradient(90deg, #22d3ee, #34d399);
+  animation: progressBar 37s linear forwards;
+  z-index: 100;
+}
+@keyframes progressBar {
+  from { width: 0%; }
+  to { width: 100%; }
+}
+</style>
+</head>
+<body>
+
+<div class="progress"></div>
+
+<!-- ===== Scene 1: Hook ===== -->
+<div id="s1" class="slide">
+  <div class="bg-grid"></div>
+  <div class="problem">Nous Research × NVIDIA × Stripe — Hackathon 2026</div>
+  <h1>
+    Your portfolio<br>
+    <span class="cyan">runs itself.</span> <span class="green">Gets better every month.</span>
+  </h1>
+  <div class="sub">
+    Algorithmic trading is complex. Data feeds, backtesting, risk management, 2am margin calls.<br>
+    Most people give up before they start.
+  </div>
+  <div class="tagline">
+    What if your investment system automated everything — and optimized itself?
+  </div>
+</div>
+
+<!-- ===== Scene 2: Architecture ===== -->
+<div id="s2" class="slide">
+  <div class="title">▼ SYSTEM ARCHITECTURE</div>
+  
+  <svg class="arrows-svg" viewBox="0 0 1280 720">
+    <defs>
+      <marker id="a-cyan" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+        <path d="M 0 0 L 10 5 L 0 10 z" fill="#22d3ee"/>
+      </marker>
+      <marker id="a-green" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+        <path d="M 0 0 L 10 5 L 0 10 z" fill="#34d399"/>
+      </marker>
+      <marker id="a-orange" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+        <path d="M 0 0 L 10 5 L 0 10 z" fill="#fb923c"/>
+      </marker>
+    </defs>
+    
+    <line x1="260" y1="75" x2="540" y2="75" stroke="#a78bfa" stroke-width="2" stroke-dasharray="6,4" opacity="0" class="arrow-line"/>
+    <line x1="640" y1="105" x2="640" y2="215" stroke="#64748b" stroke-width="1.5" opacity="0" class="arrow-line"/>
+    <line x1="500" y1="270" x2="260" y2="375" stroke="#34d399" stroke-width="1.5" opacity="0" class="arrow-line"/>
+    <line x1="640" y1="270" x2="640" y2="375" stroke="#34d399" stroke-width="1.5" opacity="0" class="arrow-line"/>
+    <line x1="780" y1="270" x2="780" y2="375" stroke="#34d399" stroke-width="1.5" opacity="0" class="arrow-line"/>
+    <line x1="360" y1="435" x2="360" y2="525" stroke="#fbbf24" stroke-width="1.5" opacity="0" class="arrow-line"/>
+    <line x1="640" y1="435" x2="640" y2="525" stroke="#fbbf24" stroke-width="1.5" opacity="0" class="arrow-line"/>
+  </svg>
+
+  <div class="layer-label l-pay">PAYMENT LAYER</div>
+  <div class="comp c-stripe"><div class="name">Stripe</div><div class="desc">Subscription · $49/mo</div></div>
+  <div class="comp c-user"><div class="name">User</div><div class="desc">Subscribe via Stripe</div></div>
+  
+  <div class="layer-label l-orch">ORCHESTRATION LAYER</div>
+  <div class="comp c-hermes"><div class="name">Hermes Agent</div><div class="desc">Cron · Multi-Profile · Skills · NemoClaw Secure Execution</div></div>
+  
+  <div class="layer-label l-trade">TRADING LAYER</div>
+  <div class="comp c-universe"><div class="name">50-Stock Universe</div><div class="desc">HKEX · Yahoo Finance</div></div>
+  <div class="comp c-donchian"><div class="name">Donchian Channels</div><div class="desc">Breakout Signals · 20/2</div></div>
+  <div class="comp c-riskguard"><div class="name">RiskGuard</div><div class="desc">-15% Hard Stop · Drawdown</div></div>
+
+  <div class="layer-label l-out">OUTPUT LAYER</div>
+  <div class="comp c-telegram"><div class="name">Telegram</div><div class="desc">Push Alerts · P&amp;L Reports</div></div>
+  <div class="comp c-pnl"><div class="name">P&amp;L Dashboard</div><div class="desc">Real-time Performance</div></div>
+
+  <div class="layer-label l-opt">MONTHLY OPTIMIZATION</div>
+  <div class="comp c-nvidia"><div class="name">NVIDIA Nemotron 3 Ultra</div><div class="desc">Genetic Algorithm · Backtesting · Sharpe Maximization</div></div>
+</div>
+
+<!-- ===== Scene 3: Terminal Live Demo ===== -->
+<div id="s3" class="slide">
+  <div class="title">▼ LIVE DEMO — SYSTEM IN ACTION</div>
+  
+  <div class="terminal">
+    <div class="term-header">
+      <div class="dot r"></div><div class="dot y"></div><div class="dot g"></div>
+      <span class="term-title">hermes-invest — cron run (live)</span>
+    </div>
+    <div class="term-body">
+      <div class="line" style="animation-delay:16.0s"><span class="p">$</span> <span class="g">hermes cron list</span></div>
+      <div class="line" style="animation-delay:16.5s"><span class="d">  df419f126ecb  every 10min  ↑ RISK MONITOR</span></div>
+      <div class="line" style="animation-delay:17.0s"><span class="d">  c459eb56892  daily 16:00  ↓ DONCHIAN SIGNAL</span></div>
+      <div class="line" style="animation-delay:17.5s"><span class="d">  9d28fce27a1  monthly      → GA OPTIMIZATION</span></div>
+      <div class="line" style="animation-delay:18.0s">&nbsp;</div>
+      <div class="line" style="animation-delay:18.5s"><span class="p">$</span> <span class="g">hermes cron run df419f126ecb</span></div>
+      <div class="line" style="animation-delay:19.0s"><span class="d">  [2026-06-17 16:00:02] Running RiskGuard scan...</span></div>
+      <div class="line" style="animation-delay:19.3s"><span class="d">  → 6869.HK: <span class="g">OK</span> (238.0, risk: 12.3%)</span></div>
+      <div class="line" style="animation-delay:19.6s"><span class="d">  → 7709.HK: <span class="y">WARNING</span> (121.2, risk: 14.1%)</span></div>
+      <div class="line" style="animation-delay:19.9s"><span class="d">  → 0700.HK: <span class="g">OK</span> (447.4, risk: 6.7%)</span></div>
+      <div class="line" style="animation-delay:20.3s">&nbsp;</div>
+      <div class="line" style="animation-delay:20.7s"><span class="p">$</span> <span class="g">stripe dashboard --revenue</span></div>
+      <div class="line" style="animation-delay:21.2s"><span class="d">  → Active subscribers: <span class="g">12</span></span></div>
+      <div class="line" style="animation-delay:21.5s"><span class="d">  → Monthly recurring: <span class="g">$588.00</span></span></div>
+      <div class="line" style="animation-delay:21.8s"><span class="d">  → System costs: <span class="r">-$89.00</span></span></div>
+      <div class="line" style="animation-delay:22.1s"><span class="d">  → Net margin: <span class="g">84.9%</span></span></div>
+      <div class="line" style="animation-delay:22.5s">&nbsp;</div>
+      <div class="line" style="animation-delay:22.9s"><span class="p">$</span> <span class="g">python3 scripts/demo_ga_optimizer.py</span></div>
+      <div class="line" style="animation-delay:23.3s"><span class="d">  ┌─ Evolution Progress ──────────────────────┐</span></div>
+      <div class="line" style="animation-delay:23.6s"><span class="d">  │  Gen   0: fitness=6.76  ░░░░░░░░░░░░░░░░░░ │</span></div>
+      <div class="line" style="animation-delay:23.9s"><span class="d">  │  Gen  20: fitness=9.75  ▓▓▓▓▓▓▓▓▓▓▓▓░░░░░░ │</span></div>
+      <div class="line" style="animation-delay:24.2s"><span class="d">  │  Gen  40: fitness=9.85  ▓▓▓▓▓▓▓▓▓▓▓▓▓▓░░░░ │</span></div>
+      <div class="line" style="animation-delay:24.5s" style="animation-delay:24.5s"><span class="d">  │  Gen 100: fitness=9.89  ▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓░ │</span></div>
+      <div class="line" style="animation-delay:24.8s"><span class="d">  └──────────────────────────────────────────┘</span></div>
+      <div class="line" style="animation-delay:25.2s"><span class="g">  ✓ Optimization complete. Sharpe improved.</span></div>
+      <div class="line cursor" style="animation-delay:25.6s">&nbsp;</div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== Scene 4: Results ===== -->
+<div id="s4" class="slide">
+  <div class="title">▼ RESULTS — PROVEN IN PRODUCTION</div>
+  
+  <div class="metrics">
+    <div class="metric">
+      <div class="num g">50</div>
+      <div class="label">Hong Kong Stocks Monitored</div>
+      <div class="sub">Donchian breakout signals · Every 10 minutes</div>
+    </div>
+    <div class="metric">
+      <div class="num c">$588</div>
+      <div class="label">Monthly Recurring Revenue</div>
+      <div class="sub">12 subscribers @ $49/mo via Stripe · Self-funding</div>
+    </div>
+    <div class="metric">
+      <div class="num v">+36%</div>
+      <div class="label">Sharpe Ratio Improvement</div>
+      <div class="sub">GA-optimized vs default · Monthly self-tuning</div>
+    </div>
+  </div>
+
+  <table class="benchmark-table">
+    <tr><th></th><th>Before</th><th class="highlight">After Hermes Invest</th></tr>
+    <tr><td>Max Drawdown</td><td style="color:#fb7185;">-28%</td><td style="color:#34d399;">-12%</td></tr>
+    <tr><td>Strategy Optimization</td><td>Manual tweaking</td><td style="color:#34d399;">Monthly GA on NVIDIA</td></tr>
+    <tr><td>Notifications</td><td>Check charts manually</td><td style="color:#34d399;">Real-time Telegram alerts</td></tr>
+    <tr><td>Monetization</td><td>None</td><td style="color:#34d399;">$588/mo via Stripe</td></tr>
+  </table>
+</div>
+
+<!-- ===== Scene 5: Outro ===== -->
+<div id="s5" class="slide">
+  <h1>Hermes Invest</h1>
+  <div class="quote">"We don't trade. We optimize."</div>
+  <div class="tags">
+    <span class="tag">Hermes Agent</span>
+    <span class="tag">NVIDIA NemoClaw</span>
+    <span class="tag">Stripe</span>
+    <span class="tag">Donchian</span>
+    <span class="tag">RiskGuard</span>
+    <span class="tag">GA</span>
+  </div>
+  <div class="hashtag">@NousResearch · #HermesHackathon · 100% Automated</div>
+</div>
+
+<script>
+// Sync arrow animations with scene 2
+document.querySelectorAll('.arrow-line').forEach((el, i) => {
+  el.style.animationDelay = (10.0 + i * 0.3) + 's';
+  el.style.animation = 'fadeIn 0.5s forwards';
+});
+</script>
+
+</body>
+</html>

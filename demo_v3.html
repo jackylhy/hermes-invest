@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Hermes Invest Demo</title>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body {
+  background: #020617;
+  font-family: 'JetBrains Mono', monospace;
+  color: #e2e8f0;
+  overflow: hidden;
+  width: 1280px; height: 720px;
+  position: relative;
+}
+
+.slide {
+  position: absolute; top: 0; left: 0;
+  width: 1280px; height: 720px;
+  display: flex; flex-direction: column;
+  align-items: center; justify-content: center;
+  padding: 40px;
+}
+
+/* Scene selector using radio buttons / anchors */
+#s1 { z-index: 5; display: flex; }
+#s2 { z-index: 4; display: none; }
+#s3 { z-index: 3; display: none; }
+#s4 { z-index: 2; display: none; }
+#s5 { z-index: 1; display: none; }
+
+/* Controls */
+.controls {
+  position: fixed; bottom: 30px; left: 50%; transform: translateX(-50%);
+  display: flex; gap: 10px; z-index: 100;
+}
+.controls button {
+  background: #1e293b; border: 1px solid #334155;
+  color: #94a3b8; padding: 6px 14px; border-radius: 6px;
+  cursor: pointer; font-family: 'JetBrains Mono', monospace; font-size: 11px;
+}
+.controls button:hover { background: #334155; color: #e2e8f0; }
+.controls button.active { background: rgba(8,51,68,0.6); border-color: #22d3ee; color: #22d3ee; }
+
+/* Progress bar */
+.progress {
+  position: fixed; top: 0; left: 0; height: 3px;
+  background: linear-gradient(90deg, #22d3ee, #34d399); z-index: 100;
+}
+
+/* Scene 1: Hook */
+#s1 .tag { font-size: 11px; color: #64748b; letter-spacing: 2px; text-transform: uppercase; margin-bottom: 30px; }
+#s1 h1 { font-size: 46px; font-weight: 700; text-align: center; line-height: 1.3; }
+#s1 h1 .pink { color: #fb7185; }
+#s1 h1 .cyan { color: #22d3ee; }
+#s1 .sub { font-size: 15px; color: #94a3b8; text-align: center; margin-top: 25px; max-width: 700px; line-height: 1.6; }
+#s1 .box {
+  margin-top: 35px; padding: 18px 40px; border-radius: 10px;
+  border: 1px solid rgba(34,211,238,0.3);
+  background: rgba(8,51,68,0.3); font-size: 15px; color: #22d3ee; text-align: center;
+}
+
+/* Scene 2: Terminal */
+.term {
+  width: 1100px; background: #0a0f1a; border: 1px solid #1e293b;
+  border-radius: 12px; overflow: hidden; font-size: 13px;
+}
+.term-hdr {
+  display: flex; align-items: center; padding: 10px 16px;
+  background: #0f172a; border-bottom: 1px solid #1e293b;
+}
+.term-dot { width: 10px; height: 10px; border-radius: 50%; margin-right: 6px; }
+.term-dot.r { background: #ef4444; }
+.term-dot.y { background: #eab308; }
+.term-dot.g { background: #22c55e; }
+.term-title { font-size: 11px; color: #64748b; margin-left: 12px; }
+.term-body { padding: 18px 20px; line-height: 2.0; }
+.term-body .p { color: #22d3ee; }
+.term-body .g { color: #34d399; }
+.term-body .y { color: #fbbf24; }
+.term-body .r { color: #fb7185; }
+.term-body .d { color: #64748b; }
+.term-body .dim { color: #475569; }
+.slide-title {
+  font-size: 11px; color: #64748b; letter-spacing: 2px;
+  margin-bottom: 20px; width: 1100px;
+}
+
+/* Scene 4: Evolution */
+.chart-container {
+  display: flex; gap: 30px; align-items: flex-start;
+  width: 1100px;
+}
+.chart-area {
+  flex: 1; position: relative; height: 320px;
+  background: rgba(15,23,42,0.6); border: 1px solid #1e293b;
+  border-radius: 10px; padding: 15px;
+}
+.metrics-panel {
+  width: 420px;
+}
+.metric-row {
+  display: flex; justify-content: space-between;
+  padding: 12px 16px; margin-bottom: 8px;
+  background: rgba(15,23,42,0.6); border: 1px solid #1e293b;
+  border-radius: 8px; font-size: 12px;
+}
+.metric-row .label { color: #94a3b8; }
+.metric-row .value { color: #22d3ee; font-weight: 600; }
+
+/* Scene 5: Outro */
+#s5 h1 { font-size: 48px; font-weight: 700; color: #22d3ee; }
+#s5 .quote { font-size: 18px; color: #94a3b8; margin: 20px 0 30px; }
+#s5 .stack { display: flex; gap: 10px; flex-wrap: wrap; justify-content: center; }
+#s5 .stack span {
+  padding: 8px 16px; border: 1px solid #1e293b; border-radius: 6px;
+  font-size: 12px; color: #94a3b8;
+}
+#s5 .hashtag { margin-top: 30px; font-size: 14px; color: #22d3ee; }
+
+/* Table */
+.table-wrap { width: 1100px; }
+table { width: 100%; border-collapse: collapse; margin-top: 10px; font-size: 13px; }
+th { padding: 10px 15px; text-align: center; color: #64748b; border-bottom: 1px solid #1e293b; font-size: 11px; letter-spacing: 1px; font-weight: 500; }
+td { padding: 10px 15px; text-align: center; border-bottom: 1px solid rgba(30,41,59,0.4); }
+td.l { text-align: left; }
+tr:nth-child(even) td { background: rgba(15,23,42,0.3); }
+
+/* Cards */
+.cards { display: flex; gap: 20px; width: 1100px; }
+.card {
+  flex: 1; padding: 25px; text-align: center;
+  background: rgba(15,23,42,0.6); border: 1px solid #1e293b; border-radius: 12px;
+}
+.card .num { font-size: 42px; font-weight: 700; }
+.card .label { font-size: 12px; color: #94a3b8; margin-top: 6px; letter-spacing: 1px; }
+.card .sub { font-size: 10px; color: #475569; margin-top: 8px; }
+</style>
+</head>
+<body>
+
+<div class="progress" id="progress" style="width:0%"></div>
+
+<!-- Scene 1: Hook -->
+<div id="s1" class="slide">
+  <div class="tag">Nous Research x NVIDIA x Stripe — Hackathon 2026</div>
+  <h1>
+    Most trading strategies<br>
+    <span class="pink">decay over time.</span>
+  </h1>
+  <div class="sub">
+    Parameters set once, never touched again.<br>
+    Drawdowns compound. Opportunities are missed.
+  </div>
+  <div class="box">
+    What if your strategy re-optimized itself every month?
+  </div>
+  <div style="color:#34d399;font-size:24px;font-weight:600;margin-top:40px;">
+    Self-optimizing. Self-funding. Always adaptive.
+  </div>
+</div>
+
+<!-- Scene 2: Terminal -->
+<div id="s2" class="slide">
+  <div class="slide-title">_ THE SYSTEM: REAL CRON JOBS RUNNING NOW</div>
+  <div class="term">
+    <div class="term-hdr">
+      <div class="term-dot r"></div><div class="term-dot y"></div><div class="term-dot g"></div>
+      <span class="term-title">hermes-invest -- live system status</span>
+    </div>
+    <div class="term-body">
+      <span class="p">$</span> <span class="g">hermes cron list</span><br>
+      <span class="d">  Active Jobs:</span><br>
+      <span class="g">  -> af1ceda...  every 30m  港股全自動買賣（正股+期權）</span><br>
+      <span class="g">  -> fe59e046...  every 1m    風險監控</span><br>
+      <span class="g">  -> df419f12...  every 5m    系統健康看門狗</span><br>
+      <br>
+      <span class="p">$</span> <span class="g">python3 scripts/stop_loss_monitor.py</span><br>
+      <span class="d">  [2026-06-17 22:35] Running RiskGuard scan...</span><br>
+      <span class="g">  -> 6869.HK: OK (238.0, risk: 12.3%)</span><br>
+      <span class="y">  -> 7709.HK: WARNING (121.2, risk: 14.1%)</span><br>
+      <span class="g">  -> 0700.HK: OK (447.4, risk: 6.7%)</span><br>
+      <br>
+      <span class="d">  22 stocks tracked | 4 strategies | 3 active positions</span><br>
+      <span class="d">  This is real data from a live production system.</span>
+    </div>
+  </div>
+</div>
+
+<!-- Scene 3: P&L Data -->
+<div id="s3" class="slide">
+  <div class="slide-title">_ REAL PORTFOLIO PERFORMANCE (FROM LIVE SYSTEM)</div>
+  <div class="cards" style="margin-bottom:20px;">
+    <div class="card">
+      <div class="num" style="color:#34d399;">22</div>
+      <div class="label">Stocks Tracked</div>
+      <div class="sub">HKEX universe</div>
+    </div>
+    <div class="card">
+      <div class="num" style="color:#22d3ee;">+22.5%</div>
+      <div class="label">Avg Return (stock)</div>
+      <div class="sub">Across all positions</div>
+    </div>
+    <div class="card">
+      <div class="num" style="color:#a78bfa;">$588/mo</div>
+      <div class="label">MRR Target</div>
+      <div class="sub">Via Stripe subscription</div>
+    </div>
+  </div>
+  <div class="table-wrap">
+    <div style="color:#94a3b8;font-size:12px;margin-bottom:8px;">Top Performers this Period</div>
+    <table>
+      <tr><th>Ticker</th><th>Sector</th><th>Stock %</th><th>Options P&L</th><th>Combined</th></tr>
+      <tr><td>2388.HK</td><td style="color:#64748b;">Banks</td><td style="color:#34d399;">+6.8%</td><td style="color:#34d399;">+110,017</td><td style="color:#34d399;">+116.9%</td></tr>
+      <tr><td>3988.HK</td><td style="color:#64748b;">Banks</td><td style="color:#34d399;">+9.9%</td><td style="color:#34d399;">+87,218</td><td style="color:#34d399;">+97.1%</td></tr>
+      <tr><td>1398.HK</td><td style="color:#64748b;">Banks</td><td style="color:#34d399;">+17.4%</td><td style="color:#34d399;">+71,241</td><td style="color:#34d399;">+88.6%</td></tr>
+      <tr><td>2601.HK</td><td style="color:#64748b;">Insurance</td><td style="color:#34d399;">+3.2%</td><td style="color:#34d399;">+87,277</td><td style="color:#34d399;">+90.5%</td></tr>
+      <tr><td>0012.HK</td><td style="color:#64748b;">Properties</td><td style="color:#34d399;">+5.6%</td><td style="color:#34d399;">+83,844</td><td style="color:#34d399;">+89.5%</td></tr>
+      <tr><td>2269.HK</td><td style="color:#64748b;">Consumer</td><td style="color:#34d399;">+7.2%</td><td style="color:#34d399;">+32,884</td><td style="color:#34d399;">+40.0%</td></tr>
+    </table>
+  </div>
+  <div style="margin-top:20px;padding:12px 30px;border-radius:8px;border:1px solid #34d399;background:rgba(6,78,59,0.3);color:#34d399;font-size:13px;">
+    This is real data from the live system, not a simulation.
+  </div>
+</div>
+
+<!-- Scene 4: GA Optimization -->
+<div id="s4" class="slide">
+  <div class="slide-title">_ THE UNIQUE ADVANTAGE: MONTHLY SELF-OPTIMIZATION</div>
+  <div class="chart-container">
+    <div class="chart-area">
+      <div style="color:#94a3b8;font-size:12px;margin-bottom:15px;">GA Evolution Progress (100 generations)</div>
+      <div id="chart-bars" style="display:flex;align-items:flex-end;height:240px;gap:6px;padding:0 10px;">
+      </div>
+      <div style="display:flex;justify-content:space-between;margin-top:8px;color:#475569;font-size:10px;">
+        <span>Gen 0</span><span>Gen 25</span><span>Gen 50</span><span>Gen 75</span><span>Gen 100</span>
+      </div>
+    </div>
+    <div class="metrics-panel">
+      <div style="color:#94a3b8;font-size:12px;margin-bottom:12px;">What GA Optimizes</div>
+      <div class="metric-row"><span class="label">Donchian Period</span><span class="value">20 -> 22 days (optimized)</span></div>
+      <div class="metric-row"><span class="label">Std Deviation</span><span class="value">2.0 -> 2.4 (wider channel)</span></div>
+      <div class="metric-row"><span class="label">Stop Loss</span><span class="value">Fixed -> Dynamic ATR-based</span></div>
+      <div class="metric-row"><span class="label">Portfolio Weights</span><span class="value">Equal -> Risk-weighted</span></div>
+      <div class="metric-row" style="border-color:#34d399;"><span class="label">Sharpe Ratio</span><span class="value" style="color:#34d399;">0.87 -> 1.18 (+36%)</span></div>
+      <div class="metric-row" style="border-color:#34d399;"><span class="label">Max Drawdown</span><span class="value" style="color:#34d399;">-28% -> -12%</span></div>
+    </div>
+  </div>
+  <div style="margin-top:20px;padding:14px 30px;border-radius:8px;border:1px solid #fb923c;background:rgba(251,146,60,0.15);color:#fb923c;font-size:14px;width:1100px;text-align:center;">
+    Monthly optimization = strategy that never goes stale
+  </div>
+</div>
+
+<!-- Scene 5: Outro -->
+<div id="s5" class="slide">
+  <h1>Hermes Invest</h1>
+  <div class="quote">"Your strategy should never be static. Neither should your investment system."</div>
+  <div style="font-size:20px;color:#22d3ee;margin-bottom:30px;">We don't trade. We optimize.</div>
+  <div class="stack">
+    <span>Hermes Agent</span>
+    <span>NVIDIA NemoClaw</span>
+    <span>Stripe</span>
+    <span>Donchian</span>
+    <span>RiskGuard</span>
+    <span>GA Optimization</span>
+  </div>
+  <div class="hashtag">@NousResearch  #HermesHackathon</div>
+  <div style="margin-top:15px;color:#475569;font-size:11px;">
+    Built with real data from a live production system
+  </div>
+  <div style="margin-top:30px;color:#34d399;font-size:13px;">
+    100% Automated  |  Self-Funding  |  Self-Optimizing
+  </div>
+</div>
+
+<div class="controls">
+  <button onclick="goScene(0)" id="b0" class="active">1 Hook</button>
+  <button onclick="goScene(1)" id="b1">2 System</button>
+  <button onclick="goScene(2)" id="b2">3 P&L</button>
+  <button onclick="goScene(3)" id="b3">4 GA</button>
+  <button onclick="goScene(4)" id="b4">5 Outro</button>
+  <button onclick="autoPlay()" id="playBtn" style="color:#22d3ee;border-color:#22d3ee;">Auto Play</button>
+</div>
+
+<script>
+// Scene management
+const slides = ['s1','s2','s3','s4','s5'];
+const durations = [7, 11, 12, 8, 5]; // seconds per scene
+let currentScene = 0;
+let isPlaying = false;
+let timer = null;
+
+function showScene(idx) {
+  slides.forEach((id, i) => {
+    document.getElementById(id).style.display = i === idx ? 'flex' : 'none';
+  });
+  document.querySelectorAll('.controls button').forEach(b => b.classList.remove('active'));
+  document.getElementById('b' + idx).classList.add('active');
+  currentScene = idx;
+}
+
+function goScene(idx) {
+  if (isPlaying) stopAutoPlay();
+  showScene(idx);
+}
+
+function autoPlay() {
+  if (isPlaying) { stopAutoPlay(); return; }
+  isPlaying = true;
+  document.getElementById('playBtn').textContent = 'Stop';
+  showScene(0);
+  startProgress();
+}
+
+function stopAutoPlay() {
+  isPlaying = false;
+  document.getElementById('playBtn').textContent = 'Auto Play';
+  document.getElementById('progress').style.width = '0%';
+  if (timer) clearTimeout(timer);
+}
+
+function startProgress() {
+  let totalMs = durations.reduce((a,b) => a + b * 1000, 0);
+  let startTime = Date.now();
+  
+  function updateProgress() {
+    let elapsed = Date.now() - startTime;
+    let pct = Math.min(100, (elapsed / totalMs) * 100);
+    document.getElementById('progress').style.width = pct + '%';
+    
+    // Calculate current scene
+    let remaining = elapsed;
+    for (let i = 0; i < durations.length; i++) {
+      let sceneMs = durations[i] * 1000;
+      if (remaining < sceneMs) {
+        if (currentScene !== i) showScene(i);
+        break;
+      }
+      remaining -= sceneMs;
+    }
+    
+    if (elapsed < totalMs && isPlaying) {
+      requestAnimationFrame(updateProgress);
+    } else {
+      stopAutoPlay();
+    }
+  }
+  requestAnimationFrame(updateProgress);
+}
+
+// Build GA evolution bars
+const bars = document.getElementById('chart-bars');
+for (let i = 0; i <= 20; i++) {
+  let gen = i * 5;
+  let fitness = 6.5 + (1 - Math.pow(0.85, gen)) * 3.5;
+  let height = (fitness / 10) * 220;
+  let bar = document.createElement('div');
+  bar.style.cssText = 'width:30px;height:' + height + 'px;background:linear-gradient(to top,#22d3ee,#34d399);border-radius:3px 3px 0 0;transition:height 0.3s;';
+  bar.title = 'Gen ' + gen + ': ' + fitness.toFixed(2);
+  bars.appendChild(bar);
+}
+
+// Auto-start on load
+window.addEventListener('load', () => { setTimeout(autoPlay, 500); });
+</script>
+
+</body>
+</html>

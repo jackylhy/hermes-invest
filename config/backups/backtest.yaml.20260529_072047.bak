@@ -1,0 +1,254 @@
+# ── Hermes Invest Backtest Configuration ──
+# 中心化回測配置 — 所有 scripts/ 腳本共用參數
+# 修改策略參數只需改呢個 file
+
+# 目標股票（全選 22 隻，每季 rebalance 用 scan_all_stocks.py）
+tickers:
+  - "0005.HK"
+  - "0700.HK"
+  - "2318.HK"
+  - "3690.HK"
+  - "9988.HK"
+  - "0002.HK"
+  - "0012.HK"
+  - "0066.HK"
+  - "0290.HK"
+  - "0728.HK"
+  - "0762.HK"
+  - "0939.HK"
+  - "0941.HK"
+  - "1038.HK"
+  - "1288.HK"
+  - "1398.HK"
+  - "1801.HK"
+  - "1810.HK"
+  - "1888.HK"
+  - "1919.HK"
+  - "2269.HK"
+  - "2319.HK"
+  - "2388.HK"
+  - "2601.HK"
+  - "3988.HK"
+  - "9961.HK"
+
+# 預設 Donchian 參數（未在 strategies 定義嘅股票使用）
+default_donchian:
+  strategy: Donchian
+  lookback: 20
+  exit: 10
+  atr_stop: 2.0
+
+# ⏰ 每季 re-optimize: python scripts/auto_optimize.py --apply
+# 上次更新: 2026-05-27 (2025 backtest data)
+#
+# 🏆 Options Overlay Optimization Results (2025 backtest):
+# Grid search over lookback(10-40) × exit(5-20) × atr_stop(1.0-4.0)
+# + advanced features (stop_loss, max_hold_days, position_sizing)
+# + Best BPS overlay per ticker (swept allocation 10-30%, spread wide/mid/tight)
+#
+# Final Combined Returns (stock + BPS options):
+#   0005.HK: stock +120.75% + opt +190,930 = +311.68%  (lb=10 exit=20 atr=3.0, BPS 30% tight)
+#   2318.HK: stock +61.91%  + opt +121,361 = +183.27%  (lb=15 exit=15 atr=4.0 + HOLD90d, BPS 30% tight)
+#   0700.HK: stock +53.20%  + opt +71,410  = +124.61%  (lb=40 exit=10 atr=2.0, BPS 30% wide)
+#   9988.HK: stock +71.99%  + opt +46,931  = +118.92%  (lb=40 exit=5 atr=2.0 + HOLD30d, BPS 30% wide)
+#   3690.HK: stock +75.18%  + opt +28,476  = +103.66%  (lb=25 exit=10 atr=3.0 + Kelly, BPS 30% wide)
+#
+# 出場 + 持倉層面優化參數（optional，唔設就用預設值）:
+#   stop_loss_pct     — 固定 % 止蝕, 0 = 唔用 (eg 8.0 = 買入價 -8%)
+#   max_hold_days     — 最長持倉日數, 0 = 唔限制
+#   position_sizing   — full / kelly / volatility
+#   target_volatility — volatility scaling 用嘅年化目標波動率
+#   volume_filter     — True/False, 突破日需要成交量確認
+#   volume_ma_period  — 成交量均線 period (default 20)
+#   volume_multiplier — 成交量 threshold 倍數 (default 1.5)
+strategies:
+  "0005.HK":
+    strategy: Donchian
+    lookback: 10
+    exit: 20
+    atr_stop: 3.0
+
+  "0700.HK":
+    strategy: Donchian
+    lookback: 40
+    exit: 10
+    atr_stop: 2.0
+
+  "2318.HK":
+    strategy: Donchian
+    lookback: 15
+    exit: 15
+    atr_stop: 4.0
+    max_hold_days: 90
+
+  "3690.HK":
+    strategy: Donchian
+    lookback: 25
+    exit: 10
+    atr_stop: 3.0
+    position_sizing: kelly
+
+  "9988.HK":
+    strategy: Donchian
+    lookback: 40
+    exit: 5
+    atr_stop: 2.0
+    max_hold_days: 30
+
+# ── 新加入 ticker（未優化）使用預設參數 ──
+# 以下係 scan_all_stocks.py 篩選出嚟嘅 17 個新 ticker
+# 每季 rebalance 時更新 config/selected_tickers.yaml
+
+  "0002.HK":
+    strategy: Donchian
+    lookback: 20
+    exit: 10
+    atr_stop: 2.0
+
+  "0012.HK":
+    strategy: Donchian
+    lookback: 20
+    exit: 10
+    atr_stop: 2.0
+
+  "0066.HK":
+    strategy: Donchian
+    lookback: 20
+    exit: 10
+    atr_stop: 2.0
+
+  "0290.HK":
+    strategy: Donchian
+    lookback: 20
+    exit: 10
+    atr_stop: 2.0
+
+  "0728.HK":
+    strategy: Donchian
+    lookback: 20
+    exit: 10
+    atr_stop: 2.0
+
+  "0762.HK":
+    strategy: Donchian
+    lookback: 20
+    exit: 10
+    atr_stop: 2.0
+
+  "0939.HK":
+    strategy: Donchian
+    lookback: 20
+    exit: 10
+    atr_stop: 2.0
+
+  "0941.HK":
+    strategy: Donchian
+    lookback: 20
+    exit: 10
+    atr_stop: 2.0
+
+  "1038.HK":
+    strategy: Donchian
+    lookback: 20
+    exit: 10
+    atr_stop: 2.0
+
+  "1288.HK":
+    strategy: Donchian
+    lookback: 20
+    exit: 10
+    atr_stop: 2.0
+
+  "1398.HK":
+    strategy: Donchian
+    lookback: 20
+    exit: 10
+    atr_stop: 2.0
+
+  "1801.HK":
+    strategy: Donchian
+    lookback: 20
+    exit: 10
+    atr_stop: 2.0
+
+  "1810.HK":
+    strategy: Donchian
+    lookback: 20
+    exit: 10
+    atr_stop: 2.0
+
+  "1888.HK":
+    strategy: Donchian
+    lookback: 20
+    exit: 10
+    atr_stop: 2.0
+
+  "1919.HK":
+    strategy: Donchian
+    lookback: 20
+    exit: 10
+    atr_stop: 2.0
+
+  "2269.HK":
+    strategy: Donchian
+    lookback: 20
+    exit: 10
+    atr_stop: 2.0
+
+  "2319.HK":
+    strategy: Donchian
+    lookback: 20
+    exit: 10
+    atr_stop: 2.0
+
+  "2388.HK":
+    strategy: Donchian
+    lookback: 20
+    exit: 10
+    atr_stop: 2.0
+
+  "2601.HK":
+    strategy: Donchian
+    lookback: 20
+    exit: 10
+    atr_stop: 2.0
+
+  "3988.HK":
+    strategy: Donchian
+    lookback: 20
+    exit: 10
+    atr_stop: 2.0
+
+  "9961.HK":
+    strategy: Donchian
+    lookback: 20
+    exit: 10
+    atr_stop: 2.0
+
+# System A (嚴格篩選) — 共用參數
+system_a:
+  min_volatility: 1.2       # 波動率 > 1.2%
+  max_drawdown: 20.0        # 最大回撤 < 20%
+  min_trend_strength: 0.25  # 趨勢強度 > 0.25 (grid search 後放寬，3690/9988 新參數在中等趨勢已可獲利)
+
+# System B (觀察突破) — 共用參數
+system_b:
+  min_volatility: 1.2
+  max_drawdown: 90.0
+  min_trend_strength: -0.1
+  breakout_period: 20
+  breakout_multiplier: 1.5
+  volume_multiplier: 2.0
+
+# Walk-Forward 驗證
+walk_forward:
+  train_end: "2025-01-01"
+  test_start: "2025-01-01"
+
+# 組合參數
+portfolio:
+  initial_capital: 100000
+  commission_rate: 0.0013    # 手續費 0.13%
+  min_commission: 2.0        # 最低手續費 HKD 2
+  bid_ask_spread: 0.003      # 買賣差價 0.3%
+  slippage: 0.003            # 滑點 0.3%

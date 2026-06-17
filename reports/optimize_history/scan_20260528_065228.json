@@ -1,0 +1,1372 @@
+{
+  "timestamp": "20260528_065228",
+  "tickers": [
+    "0700.HK",
+    "0005.HK",
+    "2318.HK",
+    "3690.HK",
+    "9988.HK"
+  ],
+  "results": {
+    "0700.HK": {
+      "donchian_core": {
+        "lookback": 40,
+        "exit": 10,
+        "atr_stop": 2.0,
+        "return": 53.2,
+        "sharpe": 0.767,
+        "dd": 15.5,
+        "n_trades": 6,
+        "win_rate": 66.7
+      },
+      "donchian_advanced": {
+        "config": "BASELINE",
+        "stop_loss_pct": 0,
+        "max_hold_days": 0,
+        "position_sizing": "full",
+        "return": 53.2,
+        "sharpe": 0.767,
+        "dd": 15.5,
+        "n_trades": 6,
+        "win_rate": 66.7
+      },
+      "advanced_candidates": [
+        {
+          "config": "BASELINE",
+          "stop_loss_pct": 0,
+          "max_hold_days": 0,
+          "position_sizing": "full",
+          "return": 53.2,
+          "sharpe": 0.767,
+          "dd": 15.5,
+          "n_trades": 6,
+          "win_rate": 66.7
+        },
+        {
+          "config": "SL5%",
+          "stop_loss_pct": 5,
+          "max_hold_days": 0,
+          "position_sizing": "full",
+          "return": 53.2,
+          "sharpe": 0.767,
+          "dd": 15.5,
+          "n_trades": 6,
+          "win_rate": 66.7
+        },
+        {
+          "config": "SL8%",
+          "stop_loss_pct": 8,
+          "max_hold_days": 0,
+          "position_sizing": "full",
+          "return": 53.2,
+          "sharpe": 0.767,
+          "dd": 15.5,
+          "n_trades": 6,
+          "win_rate": 66.7
+        },
+        {
+          "config": "SL12%",
+          "stop_loss_pct": 12,
+          "max_hold_days": 0,
+          "position_sizing": "full",
+          "return": 53.2,
+          "sharpe": 0.767,
+          "dd": 15.5,
+          "n_trades": 6,
+          "win_rate": 66.7
+        },
+        {
+          "config": "SL15%",
+          "stop_loss_pct": 15,
+          "max_hold_days": 0,
+          "position_sizing": "full",
+          "return": 53.2,
+          "sharpe": 0.767,
+          "dd": 15.5,
+          "n_trades": 6,
+          "win_rate": 66.7
+        },
+        {
+          "config": "HOLD30d",
+          "stop_loss_pct": 0,
+          "max_hold_days": 30,
+          "position_sizing": "full",
+          "return": 47.45,
+          "sharpe": 0.703,
+          "dd": 15.5,
+          "n_trades": 8,
+          "win_rate": 62.5
+        },
+        {
+          "config": "HOLD60d",
+          "stop_loss_pct": 0,
+          "max_hold_days": 60,
+          "position_sizing": "full",
+          "return": 53.2,
+          "sharpe": 0.767,
+          "dd": 15.5,
+          "n_trades": 6,
+          "win_rate": 66.7
+        },
+        {
+          "config": "HOLD90d",
+          "stop_loss_pct": 0,
+          "max_hold_days": 90,
+          "position_sizing": "full",
+          "return": 53.2,
+          "sharpe": 0.767,
+          "dd": 15.5,
+          "n_trades": 6,
+          "win_rate": 66.7
+        },
+        {
+          "config": "KELLY",
+          "stop_loss_pct": 0,
+          "max_hold_days": 0,
+          "position_sizing": "kelly",
+          "return": 32.61,
+          "sharpe": 0.528,
+          "dd": 15.5,
+          "n_trades": 6,
+          "win_rate": 66.7
+        },
+        {
+          "config": "VOLATILITY",
+          "stop_loss_pct": 0,
+          "max_hold_days": 0,
+          "position_sizing": "volatility",
+          "return": 48.62,
+          "sharpe": 0.797,
+          "dd": 15.15,
+          "n_trades": 6,
+          "win_rate": 66.7
+        }
+      ],
+      "bps_best": {
+        "allocation": 0.3,
+        "spread": "wide",
+        "total_pnl": 71409.67,
+        "n_trades": 17,
+        "win_rate": 88.2,
+        "config": "bps30_wide"
+      },
+      "bps_results": [
+        {
+          "allocation": 0.1,
+          "spread": "wide",
+          "total_pnl": 23684.25,
+          "n_trades": 17,
+          "win_rate": 88.2,
+          "config": "bps10_wide"
+        },
+        {
+          "allocation": 0.1,
+          "spread": "mid",
+          "total_pnl": 17310.0,
+          "n_trades": 17,
+          "win_rate": 76.5,
+          "config": "bps10_mid"
+        },
+        {
+          "allocation": 0.1,
+          "spread": "tight",
+          "total_pnl": 180.24,
+          "n_trades": 17,
+          "win_rate": 58.8,
+          "config": "bps10_tight"
+        },
+        {
+          "allocation": 0.15,
+          "spread": "wide",
+          "total_pnl": 36096.31,
+          "n_trades": 17,
+          "win_rate": 88.2,
+          "config": "bps15_wide"
+        },
+        {
+          "allocation": 0.15,
+          "spread": "mid",
+          "total_pnl": 26401.72,
+          "n_trades": 17,
+          "win_rate": 76.5,
+          "config": "bps15_mid"
+        },
+        {
+          "allocation": 0.15,
+          "spread": "tight",
+          "total_pnl": 24.43,
+          "n_trades": 17,
+          "win_rate": 58.8,
+          "config": "bps15_tight"
+        },
+        {
+          "allocation": 0.2,
+          "spread": "wide",
+          "total_pnl": 48427.05,
+          "n_trades": 17,
+          "win_rate": 88.2,
+          "config": "bps20_wide"
+        },
+        {
+          "allocation": 0.2,
+          "spread": "mid",
+          "total_pnl": 35908.61,
+          "n_trades": 17,
+          "win_rate": 76.5,
+          "config": "bps20_mid"
+        },
+        {
+          "allocation": 0.2,
+          "spread": "tight",
+          "total_pnl": 889.04,
+          "n_trades": 17,
+          "win_rate": 58.8,
+          "config": "bps20_tight"
+        },
+        {
+          "allocation": 0.25,
+          "spread": "wide",
+          "total_pnl": 60023.81,
+          "n_trades": 17,
+          "win_rate": 88.2,
+          "config": "bps25_wide"
+        },
+        {
+          "allocation": 0.25,
+          "spread": "mid",
+          "total_pnl": 47052.4,
+          "n_trades": 17,
+          "win_rate": 76.5,
+          "config": "bps25_mid"
+        },
+        {
+          "allocation": 0.25,
+          "spread": "tight",
+          "total_pnl": 578.78,
+          "n_trades": 17,
+          "win_rate": 58.8,
+          "config": "bps25_tight"
+        },
+        {
+          "allocation": 0.3,
+          "spread": "wide",
+          "total_pnl": 71409.67,
+          "n_trades": 17,
+          "win_rate": 88.2,
+          "config": "bps30_wide"
+        },
+        {
+          "allocation": 0.3,
+          "spread": "mid",
+          "total_pnl": 54286.04,
+          "n_trades": 17,
+          "win_rate": 76.5,
+          "config": "bps30_mid"
+        },
+        {
+          "allocation": 0.3,
+          "spread": "tight",
+          "total_pnl": 1265.27,
+          "n_trades": 17,
+          "win_rate": 58.8,
+          "config": "bps30_tight"
+        }
+      ],
+      "final_stock_return": 53.2,
+      "final_stock_sharpe": 0.767,
+      "final_stock_dd": 15.5,
+      "final_opt_pnl": 71409.67,
+      "final_combined": 124.61,
+      "default_combined": 62.07,
+      "improvement": 62.54
+    },
+    "0005.HK": {
+      "donchian_core": {
+        "lookback": 10,
+        "exit": 20,
+        "atr_stop": 3.0,
+        "return": 120.75,
+        "sharpe": 1.211,
+        "dd": 19.68,
+        "n_trades": 8,
+        "win_rate": 50.0
+      },
+      "donchian_advanced": {
+        "config": "BASELINE",
+        "stop_loss_pct": 0,
+        "max_hold_days": 0,
+        "position_sizing": "full",
+        "return": 120.75,
+        "sharpe": 1.211,
+        "dd": 19.68,
+        "n_trades": 8,
+        "win_rate": 50.0
+      },
+      "advanced_candidates": [
+        {
+          "config": "BASELINE",
+          "stop_loss_pct": 0,
+          "max_hold_days": 0,
+          "position_sizing": "full",
+          "return": 120.75,
+          "sharpe": 1.211,
+          "dd": 19.68,
+          "n_trades": 8,
+          "win_rate": 50.0
+        },
+        {
+          "config": "SL5%",
+          "stop_loss_pct": 5,
+          "max_hold_days": 0,
+          "position_sizing": "full",
+          "return": 120.75,
+          "sharpe": 1.211,
+          "dd": 19.68,
+          "n_trades": 8,
+          "win_rate": 50.0
+        },
+        {
+          "config": "SL8%",
+          "stop_loss_pct": 8,
+          "max_hold_days": 0,
+          "position_sizing": "full",
+          "return": 120.75,
+          "sharpe": 1.211,
+          "dd": 19.68,
+          "n_trades": 8,
+          "win_rate": 50.0
+        },
+        {
+          "config": "SL12%",
+          "stop_loss_pct": 12,
+          "max_hold_days": 0,
+          "position_sizing": "full",
+          "return": 120.75,
+          "sharpe": 1.211,
+          "dd": 19.68,
+          "n_trades": 8,
+          "win_rate": 50.0
+        },
+        {
+          "config": "SL15%",
+          "stop_loss_pct": 15,
+          "max_hold_days": 0,
+          "position_sizing": "full",
+          "return": 120.75,
+          "sharpe": 1.211,
+          "dd": 19.68,
+          "n_trades": 8,
+          "win_rate": 50.0
+        },
+        {
+          "config": "HOLD30d",
+          "stop_loss_pct": 0,
+          "max_hold_days": 30,
+          "position_sizing": "full",
+          "return": 86.06,
+          "sharpe": 1.081,
+          "dd": 15.0,
+          "n_trades": 23,
+          "win_rate": 60.9
+        },
+        {
+          "config": "HOLD60d",
+          "stop_loss_pct": 0,
+          "max_hold_days": 60,
+          "position_sizing": "full",
+          "return": 75.41,
+          "sharpe": 0.874,
+          "dd": 19.69,
+          "n_trades": 15,
+          "win_rate": 46.7
+        },
+        {
+          "config": "HOLD90d",
+          "stop_loss_pct": 0,
+          "max_hold_days": 90,
+          "position_sizing": "full",
+          "return": 109.11,
+          "sharpe": 1.138,
+          "dd": 19.68,
+          "n_trades": 11,
+          "win_rate": 45.5
+        },
+        {
+          "config": "KELLY",
+          "stop_loss_pct": 0,
+          "max_hold_days": 0,
+          "position_sizing": "kelly",
+          "return": 32.37,
+          "sharpe": 0.649,
+          "dd": 13.65,
+          "n_trades": 8,
+          "win_rate": 50.0
+        },
+        {
+          "config": "VOLATILITY",
+          "stop_loss_pct": 0,
+          "max_hold_days": 0,
+          "position_sizing": "volatility",
+          "return": 41.35,
+          "sharpe": 0.73,
+          "dd": 12.78,
+          "n_trades": 8,
+          "win_rate": 50.0
+        }
+      ],
+      "bps_best": {
+        "allocation": 0.3,
+        "spread": "tight",
+        "total_pnl": 190930.01,
+        "n_trades": 17,
+        "win_rate": 94.1,
+        "config": "bps30_tight"
+      },
+      "bps_results": [
+        {
+          "allocation": 0.1,
+          "spread": "wide",
+          "total_pnl": 15016.6,
+          "n_trades": 17,
+          "win_rate": 94.1,
+          "config": "bps10_wide"
+        },
+        {
+          "allocation": 0.1,
+          "spread": "mid",
+          "total_pnl": 40269.72,
+          "n_trades": 17,
+          "win_rate": 94.1,
+          "config": "bps10_mid"
+        },
+        {
+          "allocation": 0.1,
+          "spread": "tight",
+          "total_pnl": 63355.08,
+          "n_trades": 17,
+          "win_rate": 94.1,
+          "config": "bps10_tight"
+        },
+        {
+          "allocation": 0.15,
+          "spread": "wide",
+          "total_pnl": 22587.19,
+          "n_trades": 17,
+          "win_rate": 94.1,
+          "config": "bps15_wide"
+        },
+        {
+          "allocation": 0.15,
+          "spread": "mid",
+          "total_pnl": 60568.26,
+          "n_trades": 17,
+          "win_rate": 94.1,
+          "config": "bps15_mid"
+        },
+        {
+          "allocation": 0.15,
+          "spread": "tight",
+          "total_pnl": 95249.93,
+          "n_trades": 17,
+          "win_rate": 94.1,
+          "config": "bps15_tight"
+        },
+        {
+          "allocation": 0.2,
+          "spread": "wide",
+          "total_pnl": 29815.14,
+          "n_trades": 17,
+          "win_rate": 94.1,
+          "config": "bps20_wide"
+        },
+        {
+          "allocation": 0.2,
+          "spread": "mid",
+          "total_pnl": 81141.96,
+          "n_trades": 17,
+          "win_rate": 94.1,
+          "config": "bps20_mid"
+        },
+        {
+          "allocation": 0.2,
+          "spread": "tight",
+          "total_pnl": 127236.96,
+          "n_trades": 17,
+          "win_rate": 94.1,
+          "config": "bps20_tight"
+        },
+        {
+          "allocation": 0.25,
+          "spread": "wide",
+          "total_pnl": 37429.04,
+          "n_trades": 17,
+          "win_rate": 94.1,
+          "config": "bps25_wide"
+        },
+        {
+          "allocation": 0.25,
+          "spread": "mid",
+          "total_pnl": 101637.28,
+          "n_trades": 17,
+          "win_rate": 94.1,
+          "config": "bps25_mid"
+        },
+        {
+          "allocation": 0.25,
+          "spread": "tight",
+          "total_pnl": 159061.6,
+          "n_trades": 17,
+          "win_rate": 94.1,
+          "config": "bps25_tight"
+        },
+        {
+          "allocation": 0.3,
+          "spread": "wide",
+          "total_pnl": 45459.83,
+          "n_trades": 17,
+          "win_rate": 94.1,
+          "config": "bps30_wide"
+        },
+        {
+          "allocation": 0.3,
+          "spread": "mid",
+          "total_pnl": 122073.18,
+          "n_trades": 17,
+          "win_rate": 94.1,
+          "config": "bps30_mid"
+        },
+        {
+          "allocation": 0.3,
+          "spread": "tight",
+          "total_pnl": 190930.01,
+          "n_trades": 17,
+          "win_rate": 94.1,
+          "config": "bps30_tight"
+        }
+      ],
+      "final_stock_return": 120.75,
+      "final_stock_sharpe": 1.211,
+      "final_stock_dd": 19.7,
+      "final_opt_pnl": 190930.01,
+      "final_combined": 311.68,
+      "default_combined": 48.14,
+      "improvement": 263.54
+    },
+    "2318.HK": {
+      "donchian_core": {
+        "lookback": 15,
+        "exit": 15,
+        "atr_stop": 4.0,
+        "return": 55.92,
+        "sharpe": 0.541,
+        "dd": 32.29,
+        "n_trades": 9,
+        "win_rate": 55.6
+      },
+      "donchian_advanced": {
+        "config": "HOLD90d",
+        "stop_loss_pct": 0,
+        "max_hold_days": 90,
+        "position_sizing": "full",
+        "return": 61.91,
+        "sharpe": 0.581,
+        "dd": 32.29,
+        "n_trades": 9,
+        "win_rate": 55.6
+      },
+      "advanced_candidates": [
+        {
+          "config": "BASELINE",
+          "stop_loss_pct": 0,
+          "max_hold_days": 0,
+          "position_sizing": "full",
+          "return": 55.92,
+          "sharpe": 0.541,
+          "dd": 32.29,
+          "n_trades": 9,
+          "win_rate": 55.6
+        },
+        {
+          "config": "SL5%",
+          "stop_loss_pct": 5,
+          "max_hold_days": 0,
+          "position_sizing": "full",
+          "return": 32.8,
+          "sharpe": 0.384,
+          "dd": 35.14,
+          "n_trades": 13,
+          "win_rate": 38.5
+        },
+        {
+          "config": "SL8%",
+          "stop_loss_pct": 8,
+          "max_hold_days": 0,
+          "position_sizing": "full",
+          "return": 26.09,
+          "sharpe": 0.323,
+          "dd": 40.51,
+          "n_trades": 12,
+          "win_rate": 41.7
+        },
+        {
+          "config": "SL12%",
+          "stop_loss_pct": 12,
+          "max_hold_days": 0,
+          "position_sizing": "full",
+          "return": 55.92,
+          "sharpe": 0.541,
+          "dd": 32.29,
+          "n_trades": 9,
+          "win_rate": 55.6
+        },
+        {
+          "config": "SL15%",
+          "stop_loss_pct": 15,
+          "max_hold_days": 0,
+          "position_sizing": "full",
+          "return": 55.92,
+          "sharpe": 0.541,
+          "dd": 32.29,
+          "n_trades": 9,
+          "win_rate": 55.6
+        },
+        {
+          "config": "HOLD30d",
+          "stop_loss_pct": 0,
+          "max_hold_days": 30,
+          "position_sizing": "full",
+          "return": 35.23,
+          "sharpe": 0.4,
+          "dd": 34.9,
+          "n_trades": 14,
+          "win_rate": 64.3
+        },
+        {
+          "config": "HOLD60d",
+          "stop_loss_pct": 0,
+          "max_hold_days": 60,
+          "position_sizing": "full",
+          "return": 42.55,
+          "sharpe": 0.45,
+          "dd": 32.29,
+          "n_trades": 11,
+          "win_rate": 45.5
+        },
+        {
+          "config": "HOLD90d",
+          "stop_loss_pct": 0,
+          "max_hold_days": 90,
+          "position_sizing": "full",
+          "return": 61.91,
+          "sharpe": 0.581,
+          "dd": 32.29,
+          "n_trades": 9,
+          "win_rate": 55.6
+        },
+        {
+          "config": "KELLY",
+          "stop_loss_pct": 0,
+          "max_hold_days": 0,
+          "position_sizing": "kelly",
+          "return": 30.7,
+          "sharpe": 0.376,
+          "dd": 29.6,
+          "n_trades": 9,
+          "win_rate": 55.6
+        },
+        {
+          "config": "VOLATILITY",
+          "stop_loss_pct": 0,
+          "max_hold_days": 0,
+          "position_sizing": "volatility",
+          "return": 47.74,
+          "sharpe": 0.551,
+          "dd": 29.08,
+          "n_trades": 9,
+          "win_rate": 55.6
+        }
+      ],
+      "bps_best": {
+        "allocation": 0.3,
+        "spread": "tight",
+        "total_pnl": 121360.78,
+        "n_trades": 17,
+        "win_rate": 76.5,
+        "config": "bps30_tight"
+      },
+      "bps_results": [
+        {
+          "allocation": 0.1,
+          "spread": "wide",
+          "total_pnl": 25942.52,
+          "n_trades": 17,
+          "win_rate": 88.2,
+          "config": "bps10_wide"
+        },
+        {
+          "allocation": 0.1,
+          "spread": "mid",
+          "total_pnl": 38392.32,
+          "n_trades": 17,
+          "win_rate": 82.4,
+          "config": "bps10_mid"
+        },
+        {
+          "allocation": 0.1,
+          "spread": "tight",
+          "total_pnl": 40445.36,
+          "n_trades": 17,
+          "win_rate": 76.5,
+          "config": "bps10_tight"
+        },
+        {
+          "allocation": 0.15,
+          "spread": "wide",
+          "total_pnl": 38961.28,
+          "n_trades": 17,
+          "win_rate": 88.2,
+          "config": "bps15_wide"
+        },
+        {
+          "allocation": 0.15,
+          "spread": "mid",
+          "total_pnl": 57816.71,
+          "n_trades": 17,
+          "win_rate": 82.4,
+          "config": "bps15_mid"
+        },
+        {
+          "allocation": 0.15,
+          "spread": "tight",
+          "total_pnl": 60620.65,
+          "n_trades": 17,
+          "win_rate": 76.5,
+          "config": "bps15_tight"
+        },
+        {
+          "allocation": 0.2,
+          "spread": "wide",
+          "total_pnl": 52041.13,
+          "n_trades": 17,
+          "win_rate": 88.2,
+          "config": "bps20_wide"
+        },
+        {
+          "allocation": 0.2,
+          "spread": "mid",
+          "total_pnl": 77002.12,
+          "n_trades": 17,
+          "win_rate": 82.4,
+          "config": "bps20_mid"
+        },
+        {
+          "allocation": 0.2,
+          "spread": "tight",
+          "total_pnl": 80930.43,
+          "n_trades": 17,
+          "win_rate": 76.5,
+          "config": "bps20_tight"
+        },
+        {
+          "allocation": 0.25,
+          "spread": "wide",
+          "total_pnl": 65300.59,
+          "n_trades": 17,
+          "win_rate": 88.2,
+          "config": "bps25_wide"
+        },
+        {
+          "allocation": 0.25,
+          "spread": "mid",
+          "total_pnl": 96268.1,
+          "n_trades": 17,
+          "win_rate": 82.4,
+          "config": "bps25_mid"
+        },
+        {
+          "allocation": 0.25,
+          "spread": "tight",
+          "total_pnl": 101075.52,
+          "n_trades": 17,
+          "win_rate": 76.5,
+          "config": "bps25_tight"
+        },
+        {
+          "allocation": 0.3,
+          "spread": "wide",
+          "total_pnl": 78362.42,
+          "n_trades": 17,
+          "win_rate": 88.2,
+          "config": "bps30_wide"
+        },
+        {
+          "allocation": 0.3,
+          "spread": "mid",
+          "total_pnl": 115741.63,
+          "n_trades": 17,
+          "win_rate": 82.4,
+          "config": "bps30_mid"
+        },
+        {
+          "allocation": 0.3,
+          "spread": "tight",
+          "total_pnl": 121360.78,
+          "n_trades": 17,
+          "win_rate": 76.5,
+          "config": "bps30_tight"
+        }
+      ],
+      "final_stock_return": 61.91,
+      "final_stock_sharpe": 0.581,
+      "final_stock_dd": 32.3,
+      "final_opt_pnl": 121360.78,
+      "final_combined": 183.27,
+      "default_combined": 76.96,
+      "improvement": 106.31
+    },
+    "3690.HK": {
+      "donchian_core": {
+        "lookback": 25,
+        "exit": 10,
+        "atr_stop": 3.0,
+        "return": 62.24,
+        "sharpe": 0.601,
+        "dd": 37.43,
+        "n_trades": 6,
+        "win_rate": 33.3
+      },
+      "donchian_advanced": {
+        "config": "KELLY",
+        "stop_loss_pct": 0,
+        "max_hold_days": 0,
+        "position_sizing": "kelly",
+        "return": 75.18,
+        "sharpe": 0.698,
+        "dd": 30.6,
+        "n_trades": 6,
+        "win_rate": 33.3
+      },
+      "advanced_candidates": [
+        {
+          "config": "BASELINE",
+          "stop_loss_pct": 0,
+          "max_hold_days": 0,
+          "position_sizing": "full",
+          "return": 62.24,
+          "sharpe": 0.601,
+          "dd": 37.43,
+          "n_trades": 6,
+          "win_rate": 33.3
+        },
+        {
+          "config": "SL5%",
+          "stop_loss_pct": 5,
+          "max_hold_days": 0,
+          "position_sizing": "full",
+          "return": 73.9,
+          "sharpe": 0.69,
+          "dd": 30.84,
+          "n_trades": 6,
+          "win_rate": 33.3
+        },
+        {
+          "config": "SL8%",
+          "stop_loss_pct": 8,
+          "max_hold_days": 0,
+          "position_sizing": "full",
+          "return": 61.95,
+          "sharpe": 0.608,
+          "dd": 35.6,
+          "n_trades": 6,
+          "win_rate": 33.3
+        },
+        {
+          "config": "SL12%",
+          "stop_loss_pct": 12,
+          "max_hold_days": 0,
+          "position_sizing": "full",
+          "return": 62.24,
+          "sharpe": 0.601,
+          "dd": 37.43,
+          "n_trades": 6,
+          "win_rate": 33.3
+        },
+        {
+          "config": "SL15%",
+          "stop_loss_pct": 15,
+          "max_hold_days": 0,
+          "position_sizing": "full",
+          "return": 62.24,
+          "sharpe": 0.601,
+          "dd": 37.43,
+          "n_trades": 6,
+          "win_rate": 33.3
+        },
+        {
+          "config": "HOLD30d",
+          "stop_loss_pct": 0,
+          "max_hold_days": 30,
+          "position_sizing": "full",
+          "return": 63.82,
+          "sharpe": 0.635,
+          "dd": 35.51,
+          "n_trades": 7,
+          "win_rate": 57.1
+        },
+        {
+          "config": "HOLD60d",
+          "stop_loss_pct": 0,
+          "max_hold_days": 60,
+          "position_sizing": "full",
+          "return": 73.62,
+          "sharpe": 0.678,
+          "dd": 37.43,
+          "n_trades": 6,
+          "win_rate": 33.3
+        },
+        {
+          "config": "HOLD90d",
+          "stop_loss_pct": 0,
+          "max_hold_days": 90,
+          "position_sizing": "full",
+          "return": 62.24,
+          "sharpe": 0.601,
+          "dd": 37.43,
+          "n_trades": 6,
+          "win_rate": 33.3
+        },
+        {
+          "config": "KELLY",
+          "stop_loss_pct": 0,
+          "max_hold_days": 0,
+          "position_sizing": "kelly",
+          "return": 75.18,
+          "sharpe": 0.698,
+          "dd": 30.6,
+          "n_trades": 6,
+          "win_rate": 33.3
+        },
+        {
+          "config": "VOLATILITY",
+          "stop_loss_pct": 0,
+          "max_hold_days": 0,
+          "position_sizing": "volatility",
+          "return": 23.39,
+          "sharpe": 0.432,
+          "dd": 17.41,
+          "n_trades": 6,
+          "win_rate": 33.3
+        }
+      ],
+      "bps_best": {
+        "allocation": 0.3,
+        "spread": "wide",
+        "total_pnl": 28476.34,
+        "n_trades": 17,
+        "win_rate": 76.5,
+        "config": "bps30_wide"
+      },
+      "bps_results": [
+        {
+          "allocation": 0.1,
+          "spread": "wide",
+          "total_pnl": 9821.42,
+          "n_trades": 17,
+          "win_rate": 76.5,
+          "config": "bps10_wide"
+        },
+        {
+          "allocation": 0.1,
+          "spread": "mid",
+          "total_pnl": 6240.38,
+          "n_trades": 17,
+          "win_rate": 64.7,
+          "config": "bps10_mid"
+        },
+        {
+          "allocation": 0.1,
+          "spread": "tight",
+          "total_pnl": -8953.45,
+          "n_trades": 17,
+          "win_rate": 52.9,
+          "config": "bps10_tight"
+        },
+        {
+          "allocation": 0.15,
+          "spread": "wide",
+          "total_pnl": 13655.15,
+          "n_trades": 17,
+          "win_rate": 76.5,
+          "config": "bps15_wide"
+        },
+        {
+          "allocation": 0.15,
+          "spread": "mid",
+          "total_pnl": 8999.71,
+          "n_trades": 17,
+          "win_rate": 64.7,
+          "config": "bps15_mid"
+        },
+        {
+          "allocation": 0.15,
+          "spread": "tight",
+          "total_pnl": -13431.32,
+          "n_trades": 17,
+          "win_rate": 52.9,
+          "config": "bps15_tight"
+        },
+        {
+          "allocation": 0.2,
+          "spread": "wide",
+          "total_pnl": 18908.01,
+          "n_trades": 17,
+          "win_rate": 76.5,
+          "config": "bps20_wide"
+        },
+        {
+          "allocation": 0.2,
+          "spread": "mid",
+          "total_pnl": 11824.3,
+          "n_trades": 17,
+          "win_rate": 64.7,
+          "config": "bps20_mid"
+        },
+        {
+          "allocation": 0.2,
+          "spread": "tight",
+          "total_pnl": -18140.41,
+          "n_trades": 17,
+          "win_rate": 52.9,
+          "config": "bps20_tight"
+        },
+        {
+          "allocation": 0.25,
+          "spread": "wide",
+          "total_pnl": 23918.6,
+          "n_trades": 17,
+          "win_rate": 76.5,
+          "config": "bps25_wide"
+        },
+        {
+          "allocation": 0.25,
+          "spread": "mid",
+          "total_pnl": 15162.75,
+          "n_trades": 17,
+          "win_rate": 64.7,
+          "config": "bps25_mid"
+        },
+        {
+          "allocation": 0.25,
+          "spread": "tight",
+          "total_pnl": -22711.12,
+          "n_trades": 17,
+          "win_rate": 52.9,
+          "config": "bps25_tight"
+        },
+        {
+          "allocation": 0.3,
+          "spread": "wide",
+          "total_pnl": 28476.34,
+          "n_trades": 17,
+          "win_rate": 76.5,
+          "config": "bps30_wide"
+        },
+        {
+          "allocation": 0.3,
+          "spread": "mid",
+          "total_pnl": 18705.42,
+          "n_trades": 17,
+          "win_rate": 64.7,
+          "config": "bps30_mid"
+        },
+        {
+          "allocation": 0.3,
+          "spread": "tight",
+          "total_pnl": -27174.21,
+          "n_trades": 17,
+          "win_rate": 52.9,
+          "config": "bps30_tight"
+        }
+      ],
+      "final_stock_return": 75.18,
+      "final_stock_sharpe": 0.698,
+      "final_stock_dd": 30.6,
+      "final_opt_pnl": 28476.34,
+      "final_combined": 103.66,
+      "default_combined": 49.33,
+      "improvement": 54.33
+    },
+    "9988.HK": {
+      "donchian_core": {
+        "lookback": 40,
+        "exit": 5,
+        "atr_stop": 2.0,
+        "return": 65.89,
+        "sharpe": 0.726,
+        "dd": 22.66,
+        "n_trades": 10,
+        "win_rate": 40.0
+      },
+      "donchian_advanced": {
+        "config": "HOLD30d",
+        "stop_loss_pct": 0,
+        "max_hold_days": 30,
+        "position_sizing": "full",
+        "return": 71.99,
+        "sharpe": 0.788,
+        "dd": 18.33,
+        "n_trades": 10,
+        "win_rate": 40.0
+      },
+      "advanced_candidates": [
+        {
+          "config": "BASELINE",
+          "stop_loss_pct": 0,
+          "max_hold_days": 0,
+          "position_sizing": "full",
+          "return": 65.89,
+          "sharpe": 0.726,
+          "dd": 22.66,
+          "n_trades": 10,
+          "win_rate": 40.0
+        },
+        {
+          "config": "SL5%",
+          "stop_loss_pct": 5,
+          "max_hold_days": 0,
+          "position_sizing": "full",
+          "return": 40.17,
+          "sharpe": 0.5,
+          "dd": 23.32,
+          "n_trades": 12,
+          "win_rate": 33.3
+        },
+        {
+          "config": "SL8%",
+          "stop_loss_pct": 8,
+          "max_hold_days": 0,
+          "position_sizing": "full",
+          "return": 65.89,
+          "sharpe": 0.726,
+          "dd": 22.66,
+          "n_trades": 10,
+          "win_rate": 40.0
+        },
+        {
+          "config": "SL12%",
+          "stop_loss_pct": 12,
+          "max_hold_days": 0,
+          "position_sizing": "full",
+          "return": 65.89,
+          "sharpe": 0.726,
+          "dd": 22.66,
+          "n_trades": 10,
+          "win_rate": 40.0
+        },
+        {
+          "config": "SL15%",
+          "stop_loss_pct": 15,
+          "max_hold_days": 0,
+          "position_sizing": "full",
+          "return": 65.89,
+          "sharpe": 0.726,
+          "dd": 22.66,
+          "n_trades": 10,
+          "win_rate": 40.0
+        },
+        {
+          "config": "HOLD30d",
+          "stop_loss_pct": 0,
+          "max_hold_days": 30,
+          "position_sizing": "full",
+          "return": 71.99,
+          "sharpe": 0.788,
+          "dd": 18.33,
+          "n_trades": 10,
+          "win_rate": 40.0
+        },
+        {
+          "config": "HOLD60d",
+          "stop_loss_pct": 0,
+          "max_hold_days": 60,
+          "position_sizing": "full",
+          "return": 65.89,
+          "sharpe": 0.726,
+          "dd": 22.66,
+          "n_trades": 10,
+          "win_rate": 40.0
+        },
+        {
+          "config": "HOLD90d",
+          "stop_loss_pct": 0,
+          "max_hold_days": 90,
+          "position_sizing": "full",
+          "return": 65.89,
+          "sharpe": 0.726,
+          "dd": 22.66,
+          "n_trades": 10,
+          "win_rate": 40.0
+        },
+        {
+          "config": "KELLY",
+          "stop_loss_pct": 0,
+          "max_hold_days": 0,
+          "position_sizing": "kelly",
+          "return": 64.6,
+          "sharpe": 0.787,
+          "dd": 12.45,
+          "n_trades": 10,
+          "win_rate": 40.0
+        },
+        {
+          "config": "VOLATILITY",
+          "stop_loss_pct": 0,
+          "max_hold_days": 0,
+          "position_sizing": "volatility",
+          "return": 29.74,
+          "sharpe": 0.548,
+          "dd": 12.37,
+          "n_trades": 10,
+          "win_rate": 40.0
+        }
+      ],
+      "bps_best": {
+        "allocation": 0.3,
+        "spread": "wide",
+        "total_pnl": 46930.91,
+        "n_trades": 17,
+        "win_rate": 70.6,
+        "config": "bps30_wide"
+      },
+      "bps_results": [
+        {
+          "allocation": 0.1,
+          "spread": "wide",
+          "total_pnl": 15264.75,
+          "n_trades": 17,
+          "win_rate": 70.6,
+          "config": "bps10_wide"
+        },
+        {
+          "allocation": 0.1,
+          "spread": "mid",
+          "total_pnl": 5011.38,
+          "n_trades": 17,
+          "win_rate": 64.7,
+          "config": "bps10_mid"
+        },
+        {
+          "allocation": 0.1,
+          "spread": "tight",
+          "total_pnl": -2357.46,
+          "n_trades": 17,
+          "win_rate": 52.9,
+          "config": "bps10_tight"
+        },
+        {
+          "allocation": 0.15,
+          "spread": "wide",
+          "total_pnl": 23588.8,
+          "n_trades": 17,
+          "win_rate": 70.6,
+          "config": "bps15_wide"
+        },
+        {
+          "allocation": 0.15,
+          "spread": "mid",
+          "total_pnl": 6907.57,
+          "n_trades": 17,
+          "win_rate": 64.7,
+          "config": "bps15_mid"
+        },
+        {
+          "allocation": 0.15,
+          "spread": "tight",
+          "total_pnl": -3632.41,
+          "n_trades": 17,
+          "win_rate": 52.9,
+          "config": "bps15_tight"
+        },
+        {
+          "allocation": 0.2,
+          "spread": "wide",
+          "total_pnl": 31126.58,
+          "n_trades": 17,
+          "win_rate": 70.6,
+          "config": "bps20_wide"
+        },
+        {
+          "allocation": 0.2,
+          "spread": "mid",
+          "total_pnl": 9173.28,
+          "n_trades": 17,
+          "win_rate": 64.7,
+          "config": "bps20_mid"
+        },
+        {
+          "allocation": 0.2,
+          "spread": "tight",
+          "total_pnl": -4656.18,
+          "n_trades": 17,
+          "win_rate": 52.9,
+          "config": "bps20_tight"
+        },
+        {
+          "allocation": 0.25,
+          "spread": "wide",
+          "total_pnl": 39314.28,
+          "n_trades": 17,
+          "win_rate": 70.6,
+          "config": "bps25_wide"
+        },
+        {
+          "allocation": 0.25,
+          "spread": "mid",
+          "total_pnl": 11239.34,
+          "n_trades": 17,
+          "win_rate": 64.7,
+          "config": "bps25_mid"
+        },
+        {
+          "allocation": 0.25,
+          "spread": "tight",
+          "total_pnl": -6175.19,
+          "n_trades": 17,
+          "win_rate": 52.9,
+          "config": "bps25_tight"
+        },
+        {
+          "allocation": 0.3,
+          "spread": "wide",
+          "total_pnl": 46930.91,
+          "n_trades": 17,
+          "win_rate": 70.6,
+          "config": "bps30_wide"
+        },
+        {
+          "allocation": 0.3,
+          "spread": "mid",
+          "total_pnl": 13968.37,
+          "n_trades": 17,
+          "win_rate": 64.7,
+          "config": "bps30_mid"
+        },
+        {
+          "allocation": 0.3,
+          "spread": "tight",
+          "total_pnl": -7500.59,
+          "n_trades": 17,
+          "win_rate": 52.9,
+          "config": "bps30_tight"
+        }
+      ],
+      "final_stock_return": 71.99,
+      "final_stock_sharpe": 0.788,
+      "final_stock_dd": 18.3,
+      "final_opt_pnl": 46930.91,
+      "final_combined": 118.92,
+      "default_combined": 25.12,
+      "improvement": 93.8
+    }
+  }
+}

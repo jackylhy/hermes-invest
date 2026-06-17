@@ -1,0 +1,20 @@
+# Hermes Invest 依賴包列表
+# 安裝命令: pip install -r requirements.txt
+# 使用 ~= 確保相容性更新的同時鎖定主版本
+
+# 數據處理
+yfinance~=0.2.36       # 股票/期權歷史數據（港股支持）
+pandas~=1.5.0          # 數據處理
+numpy~=1.23.0          # 數值計算
+pyarrow~=10.0.0        # Parquet 格式支持（高效壓縮）
+
+# 圖表/報告
+matplotlib~=3.6.0      # 繪圖（回測曲線）
+seaborn~=0.12.0        # 美化圖表（可選）
+
+# 機器學習/優化（後續 GA 使用）
+scikit-learn~=1.2.0    # 機器學習工具（後續可能用到）
+
+# 其他工具
+tqdm~=4.64.0           # 進度條顯示（大數據抓取時使用）
+httpx~=0.24.0          # HTTP 客戶端（LLM API 調用）

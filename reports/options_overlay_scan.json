@@ -1,0 +1,112 @@
+[
+  {
+    "ticker": "1810.HK",
+    "stock_return_pct": 240.46,
+    "option_pnl": 4316.34,
+    "combined_return_pct": 244.78,
+    "option_trades": 17,
+    "option_win_rate": 70.6,
+    "stock_sharpe": 1.454,
+    "stock_max_dd": 20.34
+  },
+  {
+    "ticker": "2318.HK",
+    "stock_return_pct": 38.0,
+    "option_pnl": 38961.28,
+    "combined_return_pct": 76.96,
+    "option_trades": 17,
+    "option_win_rate": 88.2,
+    "stock_sharpe": 0.431,
+    "stock_max_dd": 24.98
+  },
+  {
+    "ticker": "0700.HK",
+    "stock_return_pct": 25.97,
+    "option_pnl": 36096.31,
+    "combined_return_pct": 62.07,
+    "option_trades": 17,
+    "option_win_rate": 88.2,
+    "stock_sharpe": 0.373,
+    "stock_max_dd": 19.56
+  },
+  {
+    "ticker": "3690.HK",
+    "stock_return_pct": 35.67,
+    "option_pnl": 13655.15,
+    "combined_return_pct": 49.33,
+    "option_trades": 17,
+    "option_win_rate": 76.5,
+    "stock_sharpe": 0.405,
+    "stock_max_dd": 42.94
+  },
+  {
+    "ticker": "0005.HK",
+    "stock_return_pct": 25.55,
+    "option_pnl": 22587.19,
+    "combined_return_pct": 48.14,
+    "option_trades": 17,
+    "option_win_rate": 94.1,
+    "stock_sharpe": 0.407,
+    "stock_max_dd": 17.67
+  },
+  {
+    "ticker": "1211.HK",
+    "stock_return_pct": -28.72,
+    "option_pnl": 55420.29,
+    "combined_return_pct": 26.7,
+    "option_trades": 17,
+    "option_win_rate": 88.2,
+    "stock_sharpe": -0.434,
+    "stock_max_dd": 42.55
+  },
+  {
+    "ticker": "9988.HK",
+    "stock_return_pct": 1.53,
+    "option_pnl": 23588.8,
+    "combined_return_pct": 25.12,
+    "option_trades": 17,
+    "option_win_rate": 70.6,
+    "stock_sharpe": 0.075,
+    "stock_max_dd": 36.57
+  },
+  {
+    "ticker": "0823.HK",
+    "stock_return_pct": 4.93,
+    "option_pnl": 6590.68,
+    "combined_return_pct": 11.52,
+    "option_trades": 17,
+    "option_win_rate": 82.4,
+    "stock_sharpe": 0.037,
+    "stock_max_dd": 26.08
+  },
+  {
+    "ticker": "0012.HK",
+    "stock_return_pct": -18.69,
+    "option_pnl": 28359.62,
+    "combined_return_pct": 9.67,
+    "option_trades": 17,
+    "option_win_rate": 94.1,
+    "stock_sharpe": -0.327,
+    "stock_max_dd": 26.1
+  },
+  {
+    "ticker": "9618.HK",
+    "stock_return_pct": -26.19,
+    "option_pnl": 27760.16,
+    "combined_return_pct": 1.57,
+    "option_trades": 17,
+    "option_win_rate": 76.5,
+    "stock_sharpe": -0.264,
+    "stock_max_dd": 41.31
+  },
+  {
+    "ticker": "2382.HK",
+    "stock_return_pct": -39.96,
+    "option_pnl": -9162.9,
+    "combined_return_pct": -49.12,
+    "option_trades": 17,
+    "option_win_rate": 58.8,
+    "stock_sharpe": -0.495,
+    "stock_max_dd": 55.42
+  }
+]

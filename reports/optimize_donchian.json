@@ -1,0 +1,228 @@
+{
+  "best_params": {
+    "0700.HK": {
+      "best_return": {
+        "lookback": 40,
+        "exit": 10,
+        "atr_stop": 2.0,
+        "total_return": 53.2,
+        "sharpe": 0.767,
+        "max_dd": 15.5,
+        "n_trades": 6,
+        "win_rate": 66.7
+      },
+      "best_sharpe": {
+        "lookback": 40,
+        "exit": 10,
+        "atr_stop": 2.0,
+        "total_return": 53.2,
+        "sharpe": 0.767,
+        "max_dd": 15.5,
+        "n_trades": 6,
+        "win_rate": 66.7
+      }
+    },
+    "0005.HK": {
+      "best_return": {
+        "lookback": 10,
+        "exit": 20,
+        "atr_stop": 3.0,
+        "total_return": 120.75,
+        "sharpe": 1.211,
+        "max_dd": 19.68,
+        "n_trades": 8,
+        "win_rate": 50.0
+      },
+      "best_sharpe": {
+        "lookback": 10,
+        "exit": 20,
+        "atr_stop": 1.0,
+        "total_return": 115.33,
+        "sharpe": 1.219,
+        "max_dd": 19.68,
+        "n_trades": 11,
+        "win_rate": 36.4
+      }
+    },
+    "2318.HK": {
+      "best_return": {
+        "lookback": 15,
+        "exit": 15,
+        "atr_stop": 4.0,
+        "total_return": 55.92,
+        "sharpe": 0.541,
+        "max_dd": 32.29,
+        "n_trades": 9,
+        "win_rate": 55.6
+      },
+      "best_sharpe": {
+        "lookback": 20,
+        "exit": 15,
+        "atr_stop": 2.0,
+        "total_return": 54.71,
+        "sharpe": 0.555,
+        "max_dd": 26.9,
+        "n_trades": 9,
+        "win_rate": 55.6
+      }
+    },
+    "3690.HK": {
+      "best_return": {
+        "lookback": 25,
+        "exit": 10,
+        "atr_stop": 3.0,
+        "total_return": 62.24,
+        "sharpe": 0.601,
+        "max_dd": 37.43,
+        "n_trades": 6,
+        "win_rate": 33.3
+      },
+      "best_sharpe": {
+        "lookback": 40,
+        "exit": 10,
+        "atr_stop": 1.0,
+        "total_return": 59.23,
+        "sharpe": 0.655,
+        "max_dd": 24.15,
+        "n_trades": 4,
+        "win_rate": 50.0
+      }
+    },
+    "9988.HK": {
+      "best_return": {
+        "lookback": 40,
+        "exit": 5,
+        "atr_stop": 2.0,
+        "total_return": 65.89,
+        "sharpe": 0.726,
+        "max_dd": 22.66,
+        "n_trades": 10,
+        "win_rate": 40.0
+      },
+      "best_sharpe": {
+        "lookback": 40,
+        "exit": 5,
+        "atr_stop": 2.0,
+        "total_return": 65.89,
+        "sharpe": 0.726,
+        "max_dd": 22.66,
+        "n_trades": 10,
+        "win_rate": 40.0
+      }
+    }
+  },
+  "advanced": {
+    "0700.HK": {
+      "config": "BASELINE",
+      "stop_loss_pct": 0,
+      "max_hold_days": 0,
+      "return": 53.2,
+      "sharpe": 0.767,
+      "max_dd": 15.5,
+      "baseline_return": 53.2,
+      "baseline_sharpe": 0.767
+    },
+    "0005.HK": {
+      "config": "BASELINE",
+      "stop_loss_pct": 0,
+      "max_hold_days": 0,
+      "return": 120.75,
+      "sharpe": 1.211,
+      "max_dd": 19.68,
+      "baseline_return": 120.75,
+      "baseline_sharpe": 1.211
+    },
+    "2318.HK": {
+      "config": "HOLD90d",
+      "stop_loss_pct": 0,
+      "max_hold_days": 90,
+      "return": 61.91,
+      "sharpe": 0.581,
+      "max_dd": 32.29,
+      "baseline_return": 55.92,
+      "baseline_sharpe": 0.541
+    },
+    "3690.HK": {
+      "config": "KELLY",
+      "stop_loss_pct": 0,
+      "max_hold_days": 0,
+      "return": 75.18,
+      "sharpe": 0.698,
+      "max_dd": 30.6,
+      "baseline_return": 62.24,
+      "baseline_sharpe": 0.601
+    },
+    "9988.HK": {
+      "config": "HOLD30d",
+      "stop_loss_pct": 0,
+      "max_hold_days": 30,
+      "return": 71.99,
+      "sharpe": 0.788,
+      "max_dd": 18.33,
+      "baseline_return": 65.89,
+      "baseline_sharpe": 0.726
+    }
+  },
+  "combined": [
+    {
+      "ticker": "0700.HK",
+      "donchian_params": "lb=40 exit=10 atr=2.0",
+      "adv_feature": "BASELINE",
+      "stock_ret": 53.2,
+      "stock_sharpe": 0.767,
+      "stock_dd": 15.5,
+      "bps_config": "bps30_wide",
+      "opt_pnl": 71409.67,
+      "combined": 124.61,
+      "win_rate": 88.2
+    },
+    {
+      "ticker": "0005.HK",
+      "donchian_params": "lb=10 exit=20 atr=3.0",
+      "adv_feature": "BASELINE",
+      "stock_ret": 120.75,
+      "stock_sharpe": 1.211,
+      "stock_dd": 19.7,
+      "bps_config": "bps30_tight",
+      "opt_pnl": 190930.01,
+      "combined": 311.68,
+      "win_rate": 94.1
+    },
+    {
+      "ticker": "2318.HK",
+      "donchian_params": "lb=15 exit=15 atr=4.0",
+      "adv_feature": "HOLD90d",
+      "stock_ret": 61.91,
+      "stock_sharpe": 0.581,
+      "stock_dd": 32.3,
+      "bps_config": "bps30_tight",
+      "opt_pnl": 121360.78,
+      "combined": 183.27,
+      "win_rate": 76.5
+    },
+    {
+      "ticker": "3690.HK",
+      "donchian_params": "lb=25 exit=10 atr=3.0",
+      "adv_feature": "KELLY",
+      "stock_ret": 75.18,
+      "stock_sharpe": 0.698,
+      "stock_dd": 30.6,
+      "bps_config": "bps30_wide",
+      "opt_pnl": 28476.34,
+      "combined": 103.66,
+      "win_rate": 76.5
+    },
+    {
+      "ticker": "9988.HK",
+      "donchian_params": "lb=40 exit=5 atr=2.0",
+      "adv_feature": "HOLD30d",
+      "stock_ret": 71.99,
+      "stock_sharpe": 0.788,
+      "stock_dd": 18.3,
+      "bps_config": "bps30_wide",
+      "opt_pnl": 46930.91,
+      "combined": 118.92,
+      "win_rate": 70.6
+    }
+  ]
+}
